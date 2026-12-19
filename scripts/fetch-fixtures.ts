@@ -68,6 +68,20 @@ interface FixtureSpec {
 
 const SPECS: FixtureSpec[] = [
   {
+    // MediaWiki 1.39–1.40 returns a preload title string; 1.41+ returns a boolean.
+    // On an English 1.39 installation with VisualEditor loaded, Main Page is
+    // seeded by install.php. The target page must remain missing.
+    path: "extensions/visualeditor-preloaded-139.json",
+    api: process.env.MW139_API ?? "http://localhost:8139/api.php",
+    expectVersion: "1.39",
+    params: {
+      action: "visualeditor",
+      paction: "wikitext",
+      page: "VisualEditor preload fixture missing target",
+      preload: "Main_Page",
+    },
+  },
+  {
     // action=info: the base page fields, including a missing title. mediawiki.org
     // content (the `MediaWiki` page), like most read fixtures here.
     path: "core/query/info.json",

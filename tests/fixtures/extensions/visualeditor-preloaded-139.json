@@ -1,0 +1,20 @@
+{
+  "visualeditor": {
+    "result": "success",
+    "notices": {
+      "anoneditwarning": "<p><strong>Warning:</strong> You are not logged in. Your IP address will be publicly visible if you make any edits. If you <strong><a rel=\"nofollow\" class=\"external text\" href=\"http://localhost:8139/index.php?title=Special:UserLogin&amp;returnto=VisualEditor_preload_fixture_missing_target\">log in</a></strong> or <strong><a rel=\"nofollow\" class=\"external text\" href=\"http://localhost:8139/index.php?title=Special:UserLogin/signup&amp;returnto=VisualEditor_preload_fixture_missing_target\">create an account</a></strong>, your edits will be attributed to your username, along with other benefits.\n</p>",
+      "newarticletextanon": "<p>You have followed a link to a page that does not exist yet.\nTo create the page, start typing in the box below (see the <a class=\"external text\" href=\"https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents\">help page</a> for more info).\nIf you are here by mistake, click your browser's <strong>back</strong> button.\n</p>"
+    },
+    "copyrightWarning": "<div id=\"editpage-copywarn\">Please note that all contributions to Audit139 may be edited, altered, or removed by other contributors.\nIf you do not want your writing to be edited mercilessly, then do not submit it here.<br />\nYou are also promising us that you wrote this yourself, or copied it from a public domain or similar free resource (see <a href=\"/index.php?title=Audit139:Copyrights&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Audit139:Copyrights (page does not exist)\">Audit139:Copyrights</a> for details).\n<strong>Do not submit copyrighted work without permission!</strong></div>",
+    "checkboxesDef": [],
+    "checkboxesMessages": [],
+    "protectedClasses": "",
+    "basetimestamp": "20261219164656",
+    "starttimestamp": "20261219164656",
+    "oldid": 0,
+    "blockinfo": null,
+    "canEdit": true,
+    "content": "<strong>MediaWiki has been installed.</strong>\n\nConsult the [https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents User's Guide] for information on using the wiki software.\n\n== Getting started ==\n* [https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Configuration_settings Configuration settings list]\n* [https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:FAQ MediaWiki FAQ]\n* [https://lists.wikimedia.org/postorius/lists/mediawiki-announce.lists.wikimedia.org/ MediaWiki release mailing list]\n* [https://www.mediawiki.org/wiki/Special:MyLanguage/Localisation#Translation_resources Localise MediaWiki for your language]\n* [https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Combating_spam Learn how to combat spam on your wiki]",
+    "preloaded": "Main_Page"
+  }
+}

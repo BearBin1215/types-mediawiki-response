@@ -1,6 +1,6 @@
 /**
  * Type-level assertions for the VisualEditor opt-in pack, checked against real
- * MediaWiki 1.43 responses from a wiki with VisualEditor loaded.
+ * MediaWiki 1.39 and 1.43 responses from wikis with VisualEditor loaded.
  * See `info.test-d.ts` for the assertion recipe.
  */
 import { expectTypeOf } from "expect-type";
@@ -8,6 +8,7 @@ import type { Flag } from "../../src";
 import type { ApiBlockInfo } from "../../src/core/query/users";
 import type { ExtraKeys } from "../typeutil";
 import parseFixture from "../fixtures/extensions/visualeditor.json";
+import preloaded139Fixture from "../fixtures/extensions/visualeditor-preloaded-139.json";
 import emptyJsConfigVarsFixture from "../fixtures/extensions/visualeditoredit-empty-jsconfigvars.json";
 import type {
   ApiEditCheckReferenceUrlResponse,
@@ -70,6 +71,19 @@ export const metadataSample = {
     canEdit: true,
   },
 } satisfies ApiVisualEditorResponse;
+
+// 1.39–1.40 identifies the preload by title instead of a boolean.
+export const legacyPreloadSample = {
+  visualeditor: {
+    ...metadataSample.visualeditor,
+    content: "Preloaded wikitext",
+    preloaded: "Main_Page",
+  },
+} satisfies ApiVisualEditorResponse;
+
+expectTypeOf<ApiVisualEditorResponse["visualeditor"]>()
+  .toHaveProperty("preloaded")
+  .toEqualTypeOf<boolean | string | undefined>();
 
 // A not-yet-created page turns `notices` into a message-keyed map.
 export const newPageSample = {
@@ -223,6 +237,14 @@ expectTypeOf<ApiVisualEditorCheckboxDef>()
 // label/tooltip/legacy-name set, `oldid`/`etag` are populated and `content`
 // holds the Parsoid HTML.
 expectTypeOf(parseFixture.visualeditor.content).toExtend<string>();
+expectTypeOf(parseFixture.visualeditor.preloaded).toExtend<boolean>();
+expectTypeOf<
+  ExtraKeys<typeof preloaded139Fixture, keyof ApiVisualEditorResponse>
+>().toEqualTypeOf<never>();
+expectTypeOf(preloaded139Fixture.visualeditor.preloaded).toExtend<string>();
+expectTypeOf<
+  ExtraKeys<typeof preloaded139Fixture.visualeditor, keyof ApiVisualEditorResponse["visualeditor"]>
+>().toEqualTypeOf<never>();
 expectTypeOf<
   ExtraKeys<typeof parseFixture, keyof ApiVisualEditorResponse>
 >().toEqualTypeOf<never>();

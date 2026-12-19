@@ -198,6 +198,7 @@ const REGISTRY: Record<string, string> = {
   "extensions/videoinfo-145.json": "ApiQueryResponse",
   "extensions/videoinfo-146.json": "ApiQueryResponse",
   "extensions/visualeditor.json": "ApiVisualEditorResponse",
+  "extensions/visualeditor-preloaded-139.json": "ApiVisualEditorResponse",
   "extensions/visualeditoredit-empty-jsconfigvars.json": "ApiVisualEditorEditResponse",
   "extensions/wikilove.json": "ApiWikiLoveResponse",
 };

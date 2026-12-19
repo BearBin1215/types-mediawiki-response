@@ -201,8 +201,14 @@ export interface ApiVisualEditorResponseFrame {
   /** Rendered page body (HTML for `parse`, wikitext for `wikitext`). */
   content?: string;
 
-  /** Whether {@link content} came from a preload rather than the page. */
-  preloaded?: boolean;
+  /**
+   * Whether {@link content} came from a preload rather than the page.
+   *
+   * @remarks
+   * MediaWiki 1.39–1.40 returned this as a preload title string (or `"1"` when
+   * no title was supplied); MediaWiki 1.41+ returns a boolean.
+   */
+  preloaded?: boolean | string;
 }
 
 /**
