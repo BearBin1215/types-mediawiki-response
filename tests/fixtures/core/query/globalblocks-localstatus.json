@@ -1,0 +1,23 @@
+{
+  "batchcomplete": true,
+  "continue": {
+    "bgstart": "2026-12-19T02:11:45Z",
+    "continue": "-||"
+  },
+  "query": {
+    "globalblocks": [
+      {
+        "id": "3473396",
+        "localstatus": "enabled"
+      },
+      {
+        "id": "3473395",
+        "localstatus": "enabled"
+      },
+      {
+        "id": "3473394",
+        "localstatus": "enabled"
+      }
+    ]
+  }
+}

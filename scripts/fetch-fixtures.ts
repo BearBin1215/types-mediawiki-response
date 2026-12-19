@@ -28,12 +28,12 @@ import { fileURLToPath } from "node:url";
  * non-empty data.
  *
  * Override with `MW_API` to fetch from a content-rich public wiki, e.g.
- * `MW_API=https://www.mediawiki.org/w/api.php` — but that runs `1.47.0-wmf.*`,
+ * `MW_API=https://www.mediawiki.org/w/api.php` — currently that runs `1.48.0-wmf.*`,
  * so verify any newly-appearing field against 1.43.
  */
 const API = process.env.MW_API ?? "http://localhost:8080/api.php";
 
-/** mediawiki.org, for modules the fixture wiki has no content for. Runs 1.47-wmf. */
+/** mediawiki.org, for modules the fixture wiki has no content for. Currently runs 1.48-wmf. */
 export const ORG_API = "https://www.mediawiki.org/w/api.php";
 /** Wikipedia, for interlanguage/interwiki-link-heavy modules. */
 export const WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php";
@@ -823,15 +823,30 @@ const SPECS: FixtureSpec[] = [
   },
   {
     // list=globalblocks (CentralAuth): `address` is deprecated on current builds, so omit it.
-    // A single-wiki fixture host cannot produce global blocks; mediawiki.org runs
-    // 1.47-wmf, where `block-email` exists (typed with a @since 1.46 tag).
+    // A single-wiki fixture host cannot produce global blocks; mediawiki.org
+    // currently runs 1.48-wmf, where `block-email` exists (typed with a @since 1.46 tag).
     path: "core/query/globalblocks.json",
     api: ORG_API,
-    expectVersion: "1.47",
+    expectVersion: "1.48",
     params: {
       action: "query",
       list: "globalblocks",
       bgprop: "id|by|timestamp|expiry|reason|target|range",
+      bglimit: "3",
+    },
+  },
+  {
+    // `bgprop=localstatus` was added in GlobalBlocking on MediaWiki 1.47; the
+    // public fixture host now runs 1.48-wmf.
+    // Keep a separate fixture so refreshing it does not change the broader
+    // globalblocks sample above.
+    path: "core/query/globalblocks-localstatus.json",
+    api: ORG_API,
+    expectVersion: "1.48",
+    params: {
+      action: "query",
+      list: "globalblocks",
+      bgprop: "id|localstatus",
       bglimit: "3",
     },
   },

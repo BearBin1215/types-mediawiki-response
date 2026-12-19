@@ -32,6 +32,7 @@ const PKG_NAME = "types-mediawiki-response";
  */
 const REGISTRY: Record<string, string> = {
   "core/query/watchlistraw.json": "ApiWatchlistRawResponse",
+  "core/query/globalblocks-localstatus.json": "ApiQueryResponse",
   "core/acquiretempusername/acquiretempusername.json": "ApiAcquireTempUserNameResponse",
   "core/block/block.json": "ApiBlockResponse",
   "core/changeauthenticationdata/changeauthenticationdata.json":
