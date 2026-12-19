@@ -39,13 +39,25 @@ import type { ApiEditResult } from "../core/edit";
 import type { ApiBlockInfo } from "../core/query/users";
 import type { ApiEnvelope } from "../envelope";
 
-/** One field of the edit form (`checkboxesDef.wpMinoredit`, `wpWatchthis`, `wpWatchlistExpiry`). */
+/** One field of the edit form (`checkboxesDef.wpMinoredit`, `wpWatchthis`, `wpWatchlistExpiry`, `wpWatchlistLabels`). */
 export interface ApiVisualEditorCheckboxDef {
   /** Element id, e.g. `wpMinoredit`. */
   id?: string;
 
   /** Message key holding the label. */
   "label-message"?: string;
+
+  /** Message key for the widget's help text.
+   *
+   * @since MediaWiki 1.46
+   */
+  "help-message"?: string;
+
+  /** Message key for the widget's placeholder text.
+   *
+   * @since MediaWiki 1.46
+   */
+  "placeholder-message"?: string;
 
   /** Message key for the label's `title` attribute; hook-provided checkboxes only. */
   "title-message"?: string;
@@ -62,14 +74,8 @@ export interface ApiVisualEditorCheckboxDef {
   /** PHP class of the OOUI widget; set for the `wpWatchlistExpiry` dropdown. */
   class?: string;
 
-  /** Dropdown options as label/value pairs (`wpWatchlistExpiry` only). */
-  options?: {
-    /** Value submitted when the option is chosen. */
-    data?: string;
-
-    /** Option text shown in the dropdown. */
-    label?: string;
-  }[];
+  /** Dropdown options, or the empty-key option map used by the watchlist-label widget. */
+  options?: ApiVisualEditorCheckboxOption[] | { "": ApiVisualEditorCheckboxOption[] };
 
   /** Widget config option carrying the current value (`wpWatchlistExpiry` only). */
   "value-attr"?: string;
@@ -81,7 +87,28 @@ export interface ApiVisualEditorCheckboxDef {
    * Whether the box starts checked — or the preselected expiry string for the
    * `wpWatchlistExpiry` dropdown. A real `boolean` under fv2 for checkboxes.
    */
-  default?: boolean | string;
+  default?: boolean | string | string[];
+
+  /** Whether the watchlist-label widget allows reordering its selections.
+   *
+   * @since MediaWiki 1.46
+   */
+  allowReordering?: false;
+
+  /** Alignment of the watchlist-label widget.
+   *
+   * @since MediaWiki 1.46
+   */
+  align?: "top";
+}
+
+/** One option in a VisualEditor save-form widget. */
+export interface ApiVisualEditorCheckboxOption {
+  /** Value submitted when the option is chosen. */
+  data?: string;
+
+  /** Option text shown in the dropdown or selector. */
+  label?: string;
 }
 
 /**

@@ -222,6 +222,9 @@ export interface ApiEchoNotification {
   /** Page ids the notification targets (empty array when there are none). */
   targetpages?: number[];
 
+  /** Cross-wiki source links, keyed by wiki id; empty when there are no foreign sources. */
+  sources?: Record<string, ApiEchoNotificationSource> | unknown[];
+
   /**
    * Rendered notification body, present whenever `notformat` is given. The
    * shape depends on the format: `model` returns a structured
@@ -281,6 +284,21 @@ export interface ApiEchoUnreadSource {
 
   /** Display name of the source wiki (localized project name, sitename fallback). */
   title?: string;
+}
+
+/** Source wiki details attached to a cross-wiki notification. */
+export interface ApiEchoNotificationSource {
+  /** Base URL of the source wiki's articles. */
+  base: string;
+
+  /** URL of the source wiki's `api.php` endpoint. */
+  url: string;
+
+  /** Localized display name of the source wiki. */
+  title: string;
+
+  /** Timestamp of the notification on that wiki. */
+  ts: Timestamp;
 }
 
 /** Per-wiki unread summary keyed by page title. */

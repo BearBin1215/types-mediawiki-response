@@ -1,6 +1,7 @@
 /**
  * Opt-in extension pack: **CentralAuth** (`list=globalallusers`,
  * `list=globalgroups`, `list=globalusers`, `list=wikisets`,
+ * `list=globalrenamequeue`,
  * `action=centralauthtoken`, `action=globaluserrights`,
  * `action=setglobalaccountstatus`, `action=deleteglobalaccount`,
  * `action=createlocalaccount`).
@@ -104,6 +105,42 @@ export interface ApiWikiSet {
    * `[]` when none. Present whenever `wsprop` includes it.
    */
   wikisnotincluded?: string[];
+}
+
+/** One row of `list=globalrenamequeue`.
+ *
+ * @since MediaWiki 1.47
+ */
+export interface ApiGlobalRenameRequest {
+  /** Request id. */
+  id: number;
+
+  /** Name of the account requesting the rename. */
+  name: string;
+
+  /** Requested new account name. */
+  newname: string | null;
+
+  /** Home wiki of the account, or `null` for a global account. */
+  wiki: string | null;
+
+  /** Current request status. */
+  status: "pending" | "approved" | "rejected";
+
+  /** Request kind. */
+  type: "rename" | "vanish";
+
+  /** When the request was made. */
+  requested: Timestamp;
+
+  /** When the request was processed. */
+  completed?: Timestamp;
+
+  /** User-supplied comments, when present. */
+  comments?: string;
+
+  /** Name of the user who processed the request, when present. */
+  performer?: string;
 }
 
 /**
@@ -388,5 +425,11 @@ declare module "types-mediawiki-response" {
 
     /** Wiki sets defined on the farm (`list=wikisets`). */
     wikisets?: ApiWikiSet[];
+
+    /** Global rename requests visible to the requester (`list=globalrenamequeue`).
+     *
+     * @since MediaWiki 1.47
+     */
+    globalrenamequeue?: ApiGlobalRenameRequest[];
   }
 }

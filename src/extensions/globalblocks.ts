@@ -101,6 +101,12 @@ export interface ApiGlobalBlock {
    * @since MediaWiki 1.43
    */
   automatic?: boolean;
+
+  /** Local status of the global block. `bgprop=localstatus`.
+   *
+   * @since MediaWiki 1.47
+   */
+  localstatus?: "disabled" | "enabled";
 }
 
 /**

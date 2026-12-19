@@ -1,8 +1,10 @@
 /**
  * Type-level assertions for the CentralAuth ext pack, checked against real
- * 1.43 responses captured on a two-wiki MySQL setup (`mw143g`).
+ * 1.43 responses captured on a two-wiki MySQL setup (`mw143g`) and the
+ * permission-gated 1.47 `globalrenamequeue` source contract.
  */
 import { expectTypeOf } from "expect-type";
+import type { ApiQueryResponse } from "../../src";
 import type {
   ApiCentralAuthInBandErrorResponse,
   ApiCentralAuthTokenResponse,
@@ -11,6 +13,7 @@ import type {
   ApiGlobalCentralUser,
   ApiGlobalGroup,
   ApiGlobalGroupMembership,
+  ApiGlobalRenameRequest,
   ApiGlobalUserFound,
   ApiGlobalUserInvalidName,
   ApiGlobalUserLocalInfo,
@@ -35,6 +38,41 @@ import globaluserrightsRemove from "../fixtures/extensions/globaluserrights-remo
 import setglobalaccountstatusLock from "../fixtures/extensions/setglobalaccountstatus-lock.json";
 import setglobalaccountstatusNoreason from "../fixtures/extensions/setglobalaccountstatus-noreason.json";
 import wikisets from "../fixtures/extensions/wikisets.json";
+
+// Added in 1.47. The module is permission-gated, so its row shape is checked
+// against the versioned source declaration rather than a public response fixture.
+export const globalRenameQueueSample = {
+  batchcomplete: true,
+  query: {
+    globalrenamequeue: [
+      {
+        id: 14,
+        name: "Example",
+        newname: "Example renamed",
+        wiki: "enwiki",
+        status: "approved",
+        type: "rename",
+        requested: "2026-09-27T17:11:05Z",
+        completed: "2026-09-27T18:11:05Z",
+        comments: "Requested rename",
+        performer: "Admin",
+      },
+    ],
+  },
+} satisfies ApiQueryResponse;
+
+expectTypeOf<
+  NonNullable<NonNullable<ApiQueryResponse["query"]>["globalrenamequeue"]>[number]
+>().toEqualTypeOf<ApiGlobalRenameRequest>();
+expectTypeOf<ApiGlobalRenameRequest>().toHaveProperty("id").toEqualTypeOf<number>();
+expectTypeOf<ApiGlobalRenameRequest>().toHaveProperty("name").toEqualTypeOf<string>();
+expectTypeOf<ApiGlobalRenameRequest>().toHaveProperty("newname").toEqualTypeOf<string | null>();
+expectTypeOf<ApiGlobalRenameRequest>().toHaveProperty("wiki").toEqualTypeOf<string | null>();
+expectTypeOf<ApiGlobalRenameRequest>()
+  .toHaveProperty("status")
+  .toEqualTypeOf<"pending" | "approved" | "rejected">();
+expectTypeOf<ApiGlobalRenameRequest>().toHaveProperty("type").toEqualTypeOf<"rename" | "vanish">();
+expectTypeOf<ApiGlobalRenameRequest>().toHaveProperty("requested").toEqualTypeOf<string>();
 
 // --- list rows ---------------------------------------------------------------
 

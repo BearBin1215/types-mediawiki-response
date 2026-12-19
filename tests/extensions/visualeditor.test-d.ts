@@ -11,11 +11,35 @@ import parseFixture from "../fixtures/extensions/visualeditor.json";
 import type {
   ApiEditCheckReferenceUrlResponse,
   ApiVisualEditorCheckboxDef,
+  ApiVisualEditorCheckboxOption,
   ApiVisualEditorEditResponse,
   ApiVisualEditorParseFragmentResponse,
   ApiVisualEditorResponse,
   ApiVisualEditorTemplatesUsedResponse,
 } from "../../src/extensions/visualeditor";
+
+// Watchlist labels add help and placeholder message keys to their widget definition (1.46+).
+export const watchlistLabelsCheckboxSample = {
+  id: "wpWatchlistLabelsWidget",
+  "label-message": "watchlistlabels-editpage-label",
+  "help-message": "watchlistlabels-editpage-help",
+  "placeholder-message": "watchlistlabels-editpage-placeholder",
+  class: "MediaWiki\\Widget\\MenuTagMultiselectWidget",
+  options: { "": [{ data: "1", label: "Example label" }] },
+  default: ["1"],
+  allowReordering: false,
+  align: "top",
+} satisfies ApiVisualEditorCheckboxDef;
+
+expectTypeOf<ApiVisualEditorCheckboxDef>()
+  .toHaveProperty("help-message")
+  .toEqualTypeOf<string | undefined>();
+expectTypeOf<ApiVisualEditorCheckboxDef>()
+  .toHaveProperty("placeholder-message")
+  .toEqualTypeOf<string | undefined>();
+expectTypeOf<ApiVisualEditorCheckboxDef>()
+  .toHaveProperty("default")
+  .toEqualTypeOf<boolean | string | string[] | undefined>();
 
 // `paction=metadata`: the edit-form frame. `blockinfo` is null (not absent) for
 // an unblocked user, and `notices` is an empty PHP map, so `[]`.
@@ -173,13 +197,15 @@ expectTypeOf<ApiVisualEditorEditResponse["visualeditoredit"]>()
 // differ from the plain checkboxes.
 expectTypeOf<ApiVisualEditorCheckboxDef>()
   .toHaveProperty("default")
-  .toEqualTypeOf<boolean | string | undefined>();
+  .toEqualTypeOf<boolean | string | string[] | undefined>();
 expectTypeOf<ApiVisualEditorCheckboxDef>()
   .toHaveProperty("title-message")
   .toEqualTypeOf<string | undefined>();
 expectTypeOf<ApiVisualEditorCheckboxDef>()
   .toHaveProperty("options")
-  .toEqualTypeOf<{ data?: string; label?: string }[] | undefined>();
+  .toEqualTypeOf<
+    ApiVisualEditorCheckboxOption[] | { "": ApiVisualEditorCheckboxOption[] } | undefined
+  >();
 
 // --- real fixture (fixtures/extensions/visualeditor.json, paction=parse) ---
 

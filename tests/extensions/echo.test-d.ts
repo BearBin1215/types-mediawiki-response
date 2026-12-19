@@ -14,6 +14,7 @@ import type {
   ApiEchoNotification,
   ApiEchoNotificationCount,
   ApiEchoNotificationModel,
+  ApiEchoNotificationSource,
   ApiEchoNotificationSection,
   ApiEchoTimestamp,
   ApiEchoTitle,
@@ -95,6 +96,14 @@ export const notificationsSample = {
           agent: { id: 15, name: "Capaudit" },
           revid: 822,
           targetpages: [822],
+          sources: {
+            enwiki: {
+              base: "https://en.wikipedia.org/wiki/",
+              url: "https://en.wikipedia.org/w/api.php",
+              title: "English Wikipedia",
+              ts: "2026-09-27T17:11:05Z",
+            },
+          },
         },
       ],
       continue: null,
@@ -143,6 +152,10 @@ expectTypeOf<ApiEchoNotification>()
 expectTypeOf<ApiEchoNotification>()
   .toHaveProperty("targetpages")
   .toEqualTypeOf<number[] | undefined>();
+expectTypeOf<ApiEchoNotification>()
+  .toHaveProperty("sources")
+  .toEqualTypeOf<Record<string, ApiEchoNotificationSource> | unknown[] | undefined>();
+expectTypeOf<ApiEchoNotificationSource>().toHaveProperty("ts").toEqualTypeOf<string>();
 expectTypeOf<ApiEchoNotificationSection>()
   .toHaveProperty("seenTime")
   .toEqualTypeOf<string | Record<string, string> | undefined>();
