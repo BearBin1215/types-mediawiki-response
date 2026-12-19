@@ -5,7 +5,7 @@
       "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
       "bomFormat": "CycloneDX",
       "specVersion": "1.6",
-      "serialNumber": "urn:uuid:687121c5-e8df-45f0-9c48-d682df39f31c",
+      "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
       "version": 1,
       "metadata": {
         "timestamp": "2026-10-01T05:23:45Z"
@@ -230,7 +230,7 @@
               "authors": [
                 {
                   "name": "Ben Scholzen 'DASPRiD'",
-                  "email": "mail@dasprids.de",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://dasprids.de/",
                   "role": "Developer"
                 }
@@ -253,7 +253,7 @@
               "authors": [
                 {
                   "name": "Christian Riesen",
-                  "email": "chris.riesen@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "http://christianriesen.com",
                   "role": "Developer"
                 }
@@ -268,17 +268,17 @@
               "authors": [
                 {
                   "name": "Nils Adermann",
-                  "email": "naderman@naderman.de",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "http://www.naderman.de"
                 },
                 {
                   "name": "Jordi Boggiano",
-                  "email": "j.boggiano@seld.be",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "http://seld.be"
                 },
                 {
                   "name": "Rob Bast",
-                  "email": "rob.bast@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "http://robbast.nl"
                 }
               ],
@@ -292,7 +292,7 @@
               "authors": [
                 {
                   "name": "Ben Scholzen 'DASPRiD'",
-                  "email": "mail@dasprids.de",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://dasprids.de/",
                   "role": "Developer"
                 }
@@ -307,7 +307,7 @@
               "authors": [
                 {
                   "name": "Jeroen van den Enden",
-                  "email": "info@endroid.nl"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Endroid QR Code"
@@ -320,12 +320,12 @@
               "authors": [
                 {
                   "name": "Neuman Vong",
-                  "email": "neuman+pear@twilio.com",
+                  "email": "fixture-author@example.invalid",
                   "role": "Developer"
                 },
                 {
                   "name": "Anant Narayanan",
-                  "email": "anant@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Developer"
                 }
               ],
@@ -339,37 +339,37 @@
               "authors": [
                 {
                   "name": "Graham Campbell",
-                  "email": "hello@gjcampbell.co.uk",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/GrahamCampbell"
                 },
                 {
                   "name": "Michael Dowling",
-                  "email": "mtdowling@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/mtdowling"
                 },
                 {
                   "name": "Jeremy Lindblom",
-                  "email": "jeremeamia@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/jeremeamia"
                 },
                 {
                   "name": "George Mponos",
-                  "email": "gmponos@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/gmponos"
                 },
                 {
                   "name": "Tobias Nyholm",
-                  "email": "tobias.nyholm@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/Nyholm"
                 },
                 {
                   "name": "Márk Sági-Kazár",
-                  "email": "mark.sagikazar@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/sagikazarmark"
                 },
                 {
                   "name": "Tobias Schultze",
-                  "email": "webmaster@tubo-world.de",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/Tobion"
                 }
               ],
@@ -383,22 +383,22 @@
               "authors": [
                 {
                   "name": "Graham Campbell",
-                  "email": "hello@gjcampbell.co.uk",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/GrahamCampbell"
                 },
                 {
                   "name": "Michael Dowling",
-                  "email": "mtdowling@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/mtdowling"
                 },
                 {
                   "name": "Tobias Nyholm",
-                  "email": "tobias.nyholm@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/Nyholm"
                 },
                 {
                   "name": "Tobias Schultze",
-                  "email": "webmaster@tubo-world.de",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/Tobion"
                 }
               ],
@@ -412,37 +412,37 @@
               "authors": [
                 {
                   "name": "Graham Campbell",
-                  "email": "hello@gjcampbell.co.uk",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/GrahamCampbell"
                 },
                 {
                   "name": "Michael Dowling",
-                  "email": "mtdowling@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/mtdowling"
                 },
                 {
                   "name": "George Mponos",
-                  "email": "gmponos@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/gmponos"
                 },
                 {
                   "name": "Tobias Nyholm",
-                  "email": "tobias.nyholm@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/Nyholm"
                 },
                 {
                   "name": "Márk Sági-Kazár",
-                  "email": "mark.sagikazar@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/sagikazarmark"
                 },
                 {
                   "name": "Tobias Schultze",
-                  "email": "webmaster@tubo-world.de",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://github.com/Tobion"
                 },
                 {
                   "name": "Márk Sági-Kazár",
-                  "email": "mark.sagikazar@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://sagikazarmark.hu"
                 }
               ],
@@ -456,7 +456,7 @@
               "authors": [
                 {
                   "name": "Jakob Heuser",
-                  "email": "jakob@felocity.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "HOTP simplifies One Time Password systems for PHP Authentication"
@@ -469,19 +469,19 @@
               "authors": [
                 {
                   "name": "Bruno Prieto Reis",
-                  "email": "bruno.p.reis@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Justin Rainbow",
-                  "email": "justin.rainbow@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Igor Wiedler",
-                  "email": "igor@wiedler.ch"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Robert Schönthal",
-                  "email": "seroscho@googlemail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "A library to validate a json schema."
@@ -494,7 +494,7 @@
               "authors": [
                 {
                   "name": "Luís Cobucci",
-                  "email": "lcobucci@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "role": "Developer"
                 }
               ],
@@ -508,7 +508,7 @@
               "authors": [
                 {
                   "name": "Giulio De Donato",
-                  "email": "liuggio@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Statsd (Object Oriented) client library for PHP"
@@ -521,7 +521,7 @@
               "authors": [
                 {
                   "name": "Marco Marchiò",
-                  "email": "marco.mm89@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Peast is PHP library that generates AST for JavaScript code"
@@ -534,7 +534,7 @@
               "authors": [
                 {
                   "name": "Jordi Boggiano",
-                  "email": "j.boggiano@seld.be",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://seld.be"
                 }
               ],
@@ -548,11 +548,11 @@
               "authors": [
                 {
                   "name": "Luís Cobucci",
-                  "email": "lcobucci@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Uładzimir Tsykun",
-                  "email": "vtsykun@okvpn.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Adding support for a wider range of PHP versions to lcobucci/clock"
@@ -565,51 +565,51 @@
               "authors": [
                 {
                   "name": "Bartosz Dziewoński",
-                  "email": "matma.rex@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Ed Sanders",
-                  "email": "esanders@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "James D. Forrester",
-                  "email": "jforrester@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Kirsten Menger-Anderson",
-                  "email": "kmenger@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Kunal Mehta",
-                  "email": "legoktm@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Moriel Schottlender",
-                  "email": "mschottlender@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Prateek Saxena",
-                  "email": "prtksxna@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Roan Kattouw",
-                  "email": "roan.kattouw@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Thiemo Kreuz",
-                  "email": "thiemo.kreuz@wikimedia.de"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Timo Tijhof",
-                  "email": "krinklemail@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Trevor Parscal",
-                  "email": "trevorparscal@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Volker E.",
-                  "email": "volker.e@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Provides library of common widgets, layouts, and windows."
@@ -622,13 +622,13 @@
               "authors": [
                 {
                   "name": "Paragon Initiative Enterprises",
-                  "email": "security@paragonie.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://paragonie.com",
                   "role": "Maintainer"
                 },
                 {
                   "name": "Steve 'Sc00bz' Thomas",
-                  "email": "steve@tobtu.com",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://www.tobtu.com",
                   "role": "Original Developer"
                 }
@@ -643,17 +643,17 @@
               "authors": [
                 {
                   "name": "Andrei Zmievski",
-                  "email": "andrei@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Stig Bakken",
-                  "email": "stig@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Developer"
                 },
                 {
                   "name": "Greg Beaver",
-                  "email": "cellog@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Helper"
                 }
               ],
@@ -667,22 +667,22 @@
               "authors": [
                 {
                   "name": "Chuck Hagenbuch",
-                  "email": "chuck@horde.org",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Armin Graefe",
-                  "email": "schengawegga@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Richard Heyes",
-                  "email": "richard@phpguru.org",
+                  "email": "fixture-author@example.invalid",
                   "role": "Developer"
                 },
                 {
                   "name": "Aleksander Machniak",
-                  "email": "alec@alec.pl",
+                  "email": "fixture-author@example.invalid",
                   "role": "Developer"
                 }
               ],
@@ -696,12 +696,12 @@
               "authors": [
                 {
                   "name": "Cipriano Groenendal",
-                  "email": "cipri@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Aleksander Machniak",
-                  "email": "alec@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 }
               ],
@@ -715,18 +715,18 @@
               "authors": [
                 {
                   "name": "Jon Parise",
-                  "email": "jon@php.net",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://www.indelible.org",
                   "role": "Lead"
                 },
                 {
                   "name": "Chuck Hagenbuch",
-                  "email": "chuck@horde.org",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Armin Graefe",
-                  "email": "schengawegga@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 }
               ],
@@ -740,17 +740,17 @@
               "authors": [
                 {
                   "name": "Chuck Hagenbuch",
-                  "email": "chuck@horde.org",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Aleksander Machniak",
-                  "email": "alec@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 },
                 {
                   "name": "Stig Bakken",
-                  "email": "stig@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 }
               ],
@@ -764,15 +764,15 @@
               "authors": [
                 {
                   "name": "Tom Klingenberg",
-                  "email": "tkli@php.net"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "David Coallier",
-                  "email": "davidc@php.net"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Christian Schmidt",
-                  "email": "chmidt@php.net"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Class for parsing and handling URL. Provides parsing of URLs into their constituent parts (scheme, host, path etc.), URL generation, and resolving of relative URLs."
@@ -785,7 +785,7 @@
               "authors": [
                 {
                   "name": "Christian Weiske",
-                  "email": "cweiske@php.net",
+                  "email": "fixture-author@example.invalid",
                   "role": "Lead"
                 }
               ],
@@ -799,11 +799,11 @@
               "authors": [
                 {
                   "name": "Helgi Thormar",
-                  "email": "dufuz@php.net"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Greg Beaver",
-                  "email": "cellog@php.net"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "The PEAR Exception base class."
@@ -907,7 +907,7 @@
               "authors": [
                 {
                   "name": "Ralph Khattar",
-                  "email": "ralph.khattar@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "A polyfill for getallheaders."
@@ -937,12 +937,12 @@
               "authors": [
                 {
                   "name": "Joni Eskelinen",
-                  "email": "jonieske@gmail.com",
+                  "email": "fixture-author@example.invalid",
                   "role": "Original developer"
                 },
                 {
                   "name": "Florent Morselli",
-                  "email": "florent.morselli@spomky-labs.com",
+                  "email": "fixture-author@example.invalid",
                   "role": "Spomky-Labs PKI Framework developer"
                 }
               ],
@@ -956,7 +956,7 @@
               "authors": [
                 {
                   "name": "Nicolas Grekas",
-                  "email": "p@tchwork.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -973,7 +973,7 @@
               "authors": [
                 {
                   "name": "Nicolas Grekas",
-                  "email": "p@tchwork.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -990,7 +990,7 @@
               "authors": [
                 {
                   "name": "Nicolas Grekas",
-                  "email": "p@tchwork.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1007,7 +1007,7 @@
               "authors": [
                 {
                   "name": "Nicolas Grekas",
-                  "email": "p@tchwork.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1024,7 +1024,7 @@
               "authors": [
                 {
                   "name": "Fabien Potencier",
-                  "email": "fabien@symfony.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1041,7 +1041,7 @@
               "authors": [
                 {
                   "name": "Kévin Dunglas",
-                  "email": "dunglas@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1058,7 +1058,7 @@
               "authors": [
                 {
                   "name": "Fabien Potencier",
-                  "email": "fabien@symfony.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1075,7 +1075,7 @@
               "authors": [
                 {
                   "name": "Nicolas Grekas",
-                  "email": "p@tchwork.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1092,11 +1092,11 @@
               "authors": [
                 {
                   "name": "Mathias Arlaud",
-                  "email": "mathias.arlaud@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Baptiste LEDUC",
-                  "email": "baptiste.leduc@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1113,11 +1113,11 @@
               "authors": [
                 {
                   "name": "Grégoire Pineau",
-                  "email": "lyrixx@lyrixx.info"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Nicolas Grekas",
-                  "email": "p@tchwork.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1134,7 +1134,7 @@
               "authors": [
                 {
                   "name": "Fabien Potencier",
-                  "email": "fabien@symfony.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Symfony Community",
@@ -1200,11 +1200,11 @@
               "authors": [
                 {
                   "name": "Tim Starling",
-                  "email": "tstarling@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "MediaWiki developers",
-                  "email": "wikitech-l@lists.wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Safe replacement to @ for suppressing warnings."
@@ -1217,11 +1217,11 @@
               "authors": [
                 {
                   "name": "Brion Vibber",
-                  "email": "bvibber@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Tyler Romeo",
-                  "email": "tylerromeo@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Convert an arbitrarily-long string from one numeric base to another, optionally zero-padding to a minimum column width."
@@ -1234,7 +1234,7 @@
               "authors": [
                 {
                   "name": "C. Scott Ananian",
-                  "email": "cananian@wikimedia.org",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://cscott.net"
                 }
               ],
@@ -1248,15 +1248,15 @@
               "authors": [
                 {
                   "name": "Tim Starling",
-                  "email": "tstarling@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Chad Horohoe",
-                  "email": "chad@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Ori Livneh",
-                  "email": "ori@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Daniel Kinzler"
@@ -1272,11 +1272,11 @@
               "authors": [
                 {
                   "name": "Tim Starling",
-                  "email": "tstarling@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Niklas Laxström",
-                  "email": "niklas.laxstrom@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Evaluates plural rules specified in the CLDR project notation."
@@ -1289,7 +1289,7 @@
               "authors": [
                 {
                   "name": "Doğu Abaris",
-                  "email": "abaris@null.net"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "A PHP library for building HTML and CSS UI components using Codex, the Wikimedia design system."
@@ -1302,7 +1302,7 @@
               "authors": [
                 {
                   "name": "Sam Reed",
-                  "email": "reedy@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "List of the 100,000 most commonly used passwords"
@@ -1315,7 +1315,7 @@
               "authors": [
                 {
                   "name": "Bryan Davis",
-                  "email": "bd808@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Composer plugin to merge multiple composer.json files"
@@ -1328,7 +1328,7 @@
               "authors": [
                 {
                   "name": "Brad Jorsch",
-                  "email": "bjorsch@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Classes to parse and sanitize CSS"
@@ -1359,19 +1359,19 @@
               "authors": [
                 {
                   "name": "Brooke Vibber",
-                  "email": "bvibber@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "David Barratt",
-                  "email": "dbarratt@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Thiemo Kreuz",
-                  "email": "thiemo.kreuz@wikimedia.de"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Umherirrender",
-                  "email": "umherirrender_de.wp@web.de"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Visually Equivalent Set of UTF-8 Characters"
@@ -1396,7 +1396,7 @@
               "authors": [
                 {
                   "name": "C. Scott Ananian",
-                  "email": "cananian@wikimedia.org",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://cscott.net"
                 }
               ],
@@ -1410,7 +1410,7 @@
               "authors": [
                 {
                   "name": "MediaWiki developers",
-                  "email": "wikitech-l@lists.wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Parse, match, and analyze IP addresses and CIDR ranges"
@@ -1423,15 +1423,15 @@
               "authors": [
                 {
                   "name": "Petr Pchelko",
-                  "email": "ppchelko@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Daniel Kinzler",
-                  "email": "dkinzler@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "C. Scott Ananian",
-                  "email": "cananian@wikimedia.org",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://cscott.net"
                 }
               ],
@@ -1445,22 +1445,22 @@
               "authors": [
                 {
                   "name": "Amir E. Aharoni",
-                  "email": "amir.aharoni@mail.huji.ac.il"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Kartik Mistry"
                 },
                 {
                   "name": "Niklas Laxström",
-                  "email": "niklas.laxstrom@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Santhosh Thottingal",
-                  "email": "santhosh.thottingal@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Abijeet Patro",
-                  "email": "abijeetpatro@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Language data and utilities."
@@ -1498,19 +1498,19 @@
               "authors": [
                 {
                   "name": "Paul Copperman",
-                  "email": "paul.copperman@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Trevor Parscal",
-                  "email": "tparscal@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Timo Tijhof",
-                  "email": "krinklemail@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 },
                 {
                   "name": "Roan Kattouw",
-                  "email": "roan.kattouw@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Minification of JavaScript code and CSS stylesheets."
@@ -1523,7 +1523,7 @@
               "authors": [
                 {
                   "name": "Gergő Tisza",
-                  "email": "gtisza@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "A helper for making exceptions play nice with PSR-3 logging"
@@ -1536,7 +1536,7 @@
               "authors": [
                 {
                   "name": "Bryan Davis",
-                  "email": "bdavis@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Construct objects from configuration instructions"
@@ -1562,7 +1562,7 @@
               "authors": [
                 {
                   "name": "Brad Jorsch",
-                  "email": "bjorsch@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Provides methods like PHP's session_encode and session_decode that don't mess with $_SESSION"
@@ -1596,7 +1596,7 @@
               "authors": [
                 {
                   "name": "Ori Livneh",
-                  "email": "ori@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Work with file paths to join or find the relative path"
@@ -1609,7 +1609,7 @@
               "authors": [
                 {
                   "name": "Tim Starling",
-                  "email": "tstarling@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Fast HTML 5 parser"
@@ -1634,7 +1634,7 @@
               "authors": [
                 {
                   "name": "Ori Livneh",
-                  "email": "ori@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "PHP implementations of online statistical algorithms"
@@ -1647,7 +1647,7 @@
               "authors": [
                 {
                   "name": "Aaron Schulz",
-                  "email": "aschulz@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Make a callback run when a dummy object leaves the scope."
@@ -1660,7 +1660,7 @@
               "authors": [
                 {
                   "name": "Daniel Kinzler",
-                  "email": "dkinzler@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Generic service to manage named services using lazy instantiation based on instantiator callback functions"
@@ -1691,7 +1691,7 @@
               "authors": [
                 {
                   "name": "Tyler Romeo",
-                  "email": "tylerromeo@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Creation, parsing, and conversion of timestamps"
@@ -1704,7 +1704,7 @@
               "authors": [
                 {
                   "name": "Brion Vibber",
-                  "email": "bvibber@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Contains Unicode normalization routines, including both pure PHP implementations and automatic use of the 'intl' PHP extension when present"
@@ -1717,7 +1717,7 @@
               "authors": [
                 {
                   "name": "Aaron Schulz",
-                  "email": "aschulz@wikimedia.org"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Wait loop that reaches a condition or times out"
@@ -1738,7 +1738,7 @@
               "authors": [
                 {
                   "name": "Timo Tijhof",
-                  "email": "krinklemail@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Automatically compact sequentially-outputted strings that share a common prefix / suffix pair."
@@ -1751,7 +1751,7 @@
               "authors": [
                 {
                   "name": "Brian Wolff",
-                  "email": "bawolff+wn@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "Reader for XMP data containing properties relevant to images"
@@ -1767,7 +1767,7 @@
                 },
                 {
                   "name": "C. Scott Ananian",
-                  "email": "cananian@wikimedia.org",
+                  "email": "fixture-author@example.invalid",
                   "homepage": "https://cscott.net"
                 }
               ],
@@ -1781,7 +1781,7 @@
               "authors": [
                 {
                   "name": "Zordius Chen",
-                  "email": "zordius@gmail.com"
+                  "email": "fixture-author@example.invalid"
                 }
               ],
               "description": "An extremely fast PHP implementation of handlebars ( http://handlebarsjs.com/ ) and mustache ( http://mustache.github.io/ )."

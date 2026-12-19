@@ -192,7 +192,7 @@ export const sbomSample = {
       $schema: "http://cyclonedx.org/schema/bom-1.6.schema.json",
       bomFormat: "CycloneDX",
       specVersion: "1.6",
-      serialNumber: "urn:uuid:0f36d39f-3716-4a49-beea-6b9e8b6d1d6a",
+      serialNumber: "urn:uuid:00000000-0000-4000-8000-000000000000",
       version: 1,
       metadata: { timestamp: "2026-09-30T00:00:00Z" },
       components: [

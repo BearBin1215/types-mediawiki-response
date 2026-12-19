@@ -16,4 +16,6 @@ checks (see `core/query/info.test-d.ts` for the recipe).
 - `fixtures/`: real API response samples — the source of truth for the
   hand-written types, grouped to match `src/` (`core/`, `envelope/`,
   `extensions/`).
+  `fixtures/empty.json` is shared by modules whose captured response body is
+  exactly `{}`.
 - `typeutil.ts`: shared assertion helpers (`ExtraKeys`).

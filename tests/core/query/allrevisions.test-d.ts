@@ -16,7 +16,7 @@ export const sample = {
           {
             revid: 2,
             parentid: 0,
-            user: "127.0.0.1",
+            user: "192.0.2.1",
             anon: true,
             userid: 0,
             timestamp: "2026-09-25T18:40:42Z",

@@ -8,8 +8,8 @@
           "ns": 0,
           "title": "Ext_cu_ed_1790692160708",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"checkuser fixture edit\""
         },
         {
@@ -17,8 +17,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691880616",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Added 3 pages and changed the description"
         },
         {
@@ -26,8 +26,8 @@
           "ns": 3,
           "title": "Oathx",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "/* Fixture love */ new WikiLove message"
         },
         {
@@ -35,8 +35,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691880616",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx sent a message to [[Special:PermanentLink/857]] (Fixture subject)"
         },
         {
@@ -44,8 +44,8 @@
           "ns": 710,
           "title": "ApxFixture1790691880616.webm.en.srt",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"1 00:00:00,000 --> 00:00:01,000 Fixture subtitle\""
         },
         {
@@ -53,8 +53,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691880616",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "fixture list"
         },
         {
@@ -62,8 +62,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691880616",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx created the page [[ApiAdmin:Fixture delivery list 1790691880616]] using a non-default content model \"Mass message delivery list\" (fixture list)"
         },
         {
@@ -71,8 +71,8 @@
           "ns": 6,
           "title": "ApxFixture1790691880616.webm",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx uploaded [[File:ApxFixture1790691880616.webm]]"
         },
         {
@@ -80,8 +80,8 @@
           "ns": 0,
           "title": "Ext_cu_ed_1790691880616",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"checkuser fixture edit\""
         },
         {
@@ -89,8 +89,8 @@
           "ns": 3,
           "title": "Oathx",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "/* Fixture love */ new WikiLove message"
         },
         {
@@ -98,8 +98,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691754710",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "fixture list"
         },
         {
@@ -107,8 +107,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691754710",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx created the page [[ApiAdmin:Fixture delivery list 1790691754710]] using a non-default content model \"Mass message delivery list\" (fixture list)"
         },
         {
@@ -116,8 +116,8 @@
           "ns": 4,
           "title": "Fixture_delivery_list_1790691754710",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx sent a message to [[Special:PermanentLink/851]] (Fixture subject)"
         },
         {
@@ -125,8 +125,8 @@
           "ns": 710,
           "title": "ApxFixture1790691754710.webm.en.srt",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"1 00:00:00,000 --> 00:00:01,000 Fixture subtitle\""
         },
         {
@@ -134,8 +134,8 @@
           "ns": 6,
           "title": "ApxFixture1790691754710.webm",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx uploaded [[File:ApxFixture1790691754710.webm]]"
         },
         {
@@ -143,8 +143,8 @@
           "ns": 0,
           "title": "Ext_cu_ed_1790691754710",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"checkuser fixture edit\""
         },
         {
@@ -152,8 +152,8 @@
           "ns": 4,
           "title": "Manual_list_probe",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "probe"
         },
         {
@@ -161,8 +161,8 @@
           "ns": 4,
           "title": "Manual_list_probe",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx created the page [[ApiAdmin:Manual list probe]] using a non-default content model \"Mass message delivery list\" (probe)"
         },
         {
@@ -170,8 +170,8 @@
           "ns": 3,
           "title": "Oathx",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "/* Fixture love */ new WikiLove message"
         },
         {
@@ -179,8 +179,8 @@
           "ns": 710,
           "title": "ApxFixture1790691212452.webm.en.srt",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"1 00:00:00,000 --> 00:00:01,000 Fixture subtitle\""
         },
         {
@@ -188,8 +188,8 @@
           "ns": 6,
           "title": "ApxFixture1790691212452.webm",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx uploaded [[File:ApxFixture1790691212452.webm]]"
         },
         {
@@ -197,8 +197,8 @@
           "ns": 710,
           "title": "ApxFixture1790691092397.webm.en.srt",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"1 00:00:00,000 --> 00:00:01,000 Fixture subtitle\""
         },
         {
@@ -206,8 +206,8 @@
           "ns": 6,
           "title": "ApxFixture1790691092397.webm",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Capx uploaded [[File:ApxFixture1790691092397.webm]]"
         },
         {
@@ -215,8 +215,8 @@
           "ns": 3,
           "title": "Peerx",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"fixture setup\""
         },
         {
@@ -224,8 +224,8 @@
           "ns": 710,
           "title": "ApxFixture1790690064892.webm.en.srt",
           "user": "Capx",
-          "ip": "127.0.0.1",
-          "agent": "curl/8.14.1",
+          "ip": "192.0.2.1",
+          "agent": "fixture-user-agent",
           "summary": "Created page with \"1 00:00:00,000 --> 00:00:01,000 Fixture subtitle\""
         },
         {
@@ -233,7 +233,7 @@
           "ns": 8,
           "title": "Titleblacklist",
           "user": "Capx",
-          "ip": "127.0.0.1",
+          "ip": "192.0.2.1",
           "agent": null
         },
         {
@@ -241,7 +241,7 @@
           "ns": 8,
           "title": "Titleblacklist",
           "user": "Capx",
-          "ip": "127.0.0.1",
+          "ip": "192.0.2.1",
           "agent": null,
           "summary": "Created page with \".*GapBlocked.* <abusefilter=0> <edit-abuse description=\"Gap fixture blacklist\" />\""
         },
@@ -250,7 +250,7 @@
           "ns": 0,
           "title": "Ext_thank_cap_1790470084393",
           "user": "Capx",
-          "ip": "127.0.0.1",
+          "ip": "192.0.2.1",
           "agent": null,
           "summary": "Created page with \"content by capadmin\""
         }

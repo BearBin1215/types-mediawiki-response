@@ -6,7 +6,7 @@
 import { expectTypeOf } from "expect-type";
 import type { ApiLogoutResponse } from "../../../src";
 import type { ExtraKeys } from "../../typeutil";
-import fixture from "../../fixtures/core/logout/logout.json";
+import fixture from "../../fixtures/empty.json";
 
 export const sample = {} satisfies ApiLogoutResponse;
 

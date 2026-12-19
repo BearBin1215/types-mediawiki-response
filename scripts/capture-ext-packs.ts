@@ -426,22 +426,20 @@ if (want("translate-write2")) {
     }),
   );
 
-  // action=messagegroupsubscription: subscribe and unsubscribe.
+  // action=messagegroupsubscription: subscribe and unsubscribe return the same
+  // success payload, so keep one canonical fixture for both operations.
   dump(
-    "messagegroupsubscription-subscribe",
+    "messagegroupsubscription",
     call(
       CAP,
       `--data-urlencode "token=$T" -d "action=messagegroupsubscription" --data-urlencode "groupId=page-$P" -d "operation=subscribe"`,
       { T, P: PAGE },
     ),
   );
-  dump(
-    "messagegroupsubscription-unsubscribe",
-    call(
-      CAP,
-      `--data-urlencode "token=$T" -d "action=messagegroupsubscription" --data-urlencode "groupId=page-$P" -d "operation=unsubscribe"`,
-      { T, P: PAGE },
-    ),
+  call(
+    CAP,
+    `--data-urlencode "token=$T" -d "action=messagegroupsubscription" --data-urlencode "groupId=page-$P" -d "operation=unsubscribe"`,
+    { T, P: PAGE },
   );
 
   // action=managegroupsynchronizationcache resolveGroup: the group is not in

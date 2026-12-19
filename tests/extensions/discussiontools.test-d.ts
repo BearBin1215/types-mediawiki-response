@@ -17,7 +17,7 @@ import type { ExtraKeys } from "../typeutil";
 import type { Timestamp } from "../../src";
 import activityFixture from "../fixtures/extensions/discussiontoolspageinfo-activity.json";
 import pageInfoFixture from "../fixtures/extensions/discussiontoolspageinfo.json";
-import findCommentEmptyFixture from "../fixtures/extensions/discussiontoolsfindcomment-empty.json";
+import findCommentEmptyFixture from "../fixtures/empty.json";
 
 // `discussiontoolspageinfo`: a reply tree with nested `replies`, plus the
 // per-comment transclusion map keyed by comment id and name (`false` local,
@@ -147,7 +147,8 @@ expectTypeOf<ApiDiscussionToolsFindCommentResponse>()
   .toHaveProperty("discussiontoolsfindcomment")
   .toEqualTypeOf<ApiDiscussionToolsFoundComment[] | undefined>();
 
-// The captured miss is `{}`: no envelope key is written either.
+// The captured miss is `{}`: no envelope key is written either. The shared
+// empty fixture is also used by successful no-payload actions.
 expectTypeOf<keyof typeof findCommentEmptyFixture>().toEqualTypeOf<never>();
 
 // --- real fixture (fixtures/extensions/discussiontoolspageinfo.json) ---

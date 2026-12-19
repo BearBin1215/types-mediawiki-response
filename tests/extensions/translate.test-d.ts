@@ -237,10 +237,10 @@ import type {
 import aggregategroupsAdd from "../fixtures/extensions/aggregategroups-add.json";
 import aggregategroupsAssociate from "../fixtures/extensions/aggregategroups-associate.json";
 import groupreviewFixture from "../fixtures/extensions/groupreview.json";
-import messagegroupsubscription from "../fixtures/extensions/messagegroupsubscription-subscribe.json";
+import messagegroupsubscription from "../fixtures/extensions/messagegroupsubscription.json";
 import searchtranslationsFixture from "../fixtures/extensions/searchtranslations.json";
 import translatesandboxCreate from "../fixtures/extensions/translatesandbox-create.json";
-import translatesandboxPromote from "../fixtures/extensions/translatesandbox-promote.json";
+import translatesandboxPromote from "../fixtures/empty.json";
 import translationentitysearch from "../fixtures/extensions/translationentitysearch.json";
 import translationreviewFixture from "../fixtures/extensions/translationreview.json";
 import translationstashAdd from "../fixtures/extensions/translationstash-add.json";

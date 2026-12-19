@@ -1225,7 +1225,8 @@ function assertUsable(spec: FixtureSpec, body: Record<string, unknown>): void {
 /**
  * Fixtures are captured verbatim with one exception: an anonymous request makes
  * the API report live addresses — `meta=userinfo` reports the *operator's own*
- * IP, and `action=compare` / `prop=revisions` / `list=globalblocks` report third
+ * IP, and `action=compare` / `prop=revisions` / `list=allrevisions` /
+ * `list=globalblocks` report third
  * parties'. Those must not be committed, so the known IP-bearing fields are
  * rewritten to RFC 5737 documentation addresses before writing. Keeping the
  * last octet keeps distinct sources distinct.
@@ -1255,6 +1256,14 @@ function sanitizeFixture(path: string, body: Record<string, unknown>): void {
     }
     case "core/query/revisions.json": {
       for (const page of rows("pages")) {
+        for (const rev of (page.revisions as Record<string, unknown>[] | undefined) ?? []) {
+          rev.user = asDocIp(rev.user);
+        }
+      }
+      break;
+    }
+    case "core/query/allrevisions.json": {
+      for (const page of rows("allrevisions")) {
         for (const rev of (page.revisions as Record<string, unknown>[] | undefined) ?? []) {
           rev.user = asDocIp(rev.user);
         }

@@ -21,7 +21,7 @@ export const ipRow = {
   end: "2026-09-29T14:22:36Z",
   editcount: 13,
   start: "2026-09-27T00:48:05Z",
-  address: "127.0.0.1",
+  address: "192.0.2.1",
 } satisfies ApiCheckUserIpRow;
 
 export const actionRow = {
@@ -29,16 +29,16 @@ export const actionRow = {
   ns: 0,
   title: "Ext_cu_ed_1790691754710",
   user: "Capx",
-  ip: "127.0.0.1",
-  agent: "curl/8.14.1",
+  ip: "192.0.2.1",
+  agent: "fixture-user-agent",
   summary: 'Created page with "checkuser fixture edit"',
 } satisfies ApiCheckUserActionRow;
 
 export const ipUserRow = {
   end: "2026-09-29T14:22:36Z",
   editcount: 7,
-  ips: ["127.0.0.1"],
-  agents: ["curl/8.14.1", null],
+  ips: ["192.0.2.1"],
+  agents: ["fixture-user-agent", null],
   start: "2026-09-27T00:48:05Z",
   name: "Capx",
 } satisfies ApiCheckUserIpUserRow;

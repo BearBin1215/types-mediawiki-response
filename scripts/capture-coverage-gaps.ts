@@ -44,10 +44,59 @@ const AUTH_ORIG_PASS = AUTH.pass;
 const AUTH_PASS_2 = "AuthChgNew2026x";
 const CAP_146: Creds = { jar: "/tmp/mw146cap", user: "cap146", pass: "Cap146Pass2026" };
 
+const STABLE_SBOM_SERIAL = "urn:uuid:00000000-0000-4000-8000-000000000000";
+
+function sanitizeGapFixture(name: string, body: unknown): unknown {
+  const value = JSON.parse(JSON.stringify(body)) as Record<string, unknown>;
+  if (name === "siteinfo-sbom.json") {
+    const query = value.query as Record<string, unknown> | undefined;
+    const sbom = query?.sbom as Record<string, unknown> | undefined;
+    if (sbom) {
+      sbom.serialNumber = STABLE_SBOM_SERIAL;
+      const redactEmails = (node: unknown): void => {
+        if (Array.isArray(node)) {
+          for (const item of node) redactEmails(item);
+        } else if (node && typeof node === "object") {
+          const record = node as Record<string, unknown>;
+          if (typeof record.email === "string") record.email = "fixture-author@example.invalid";
+          for (const child of Object.values(record)) redactEmails(child);
+        }
+      };
+      redactEmails(sbom.components);
+    }
+  } else if (name === "imageinfo-exif-gps.json") {
+    const redactGps = (node: unknown): void => {
+      if (Array.isArray(node)) {
+        for (const item of node) redactGps(item);
+      } else if (node && typeof node === "object") {
+        const record = node as Record<string, unknown>;
+        if (
+          (record.name === "GPSLatitude" ||
+            record.name === "GPSLongitude" ||
+            record.name === "GPSAltitude") &&
+          typeof record.value === "number"
+        ) {
+          record.value = 0;
+        }
+        for (const child of Object.values(record)) redactGps(child);
+      }
+    };
+    redactGps(value);
+  } else if (name === "stashimageinfo-url.json") {
+    const text = JSON.stringify(value)
+      .replaceAll("20261001051432!phppVSWA5.png", "Fixture stash.png")
+      .replaceAll("20261001051432!phppVSWA5", "Fixture stash")
+      .replaceAll("1czbonaaf5uo.r5eqv4.3.png", "fixture-stash.png");
+    return JSON.parse(text);
+  }
+  return value;
+}
+
 /** Write a raw response under .mw-scratch/gaps/ and echo a short summary. */
 function emit(name: string, body: unknown): void {
-  writeFileSync(join(OUT, name), JSON.stringify(body, null, 2));
-  console.log(`[capture] ${name}:`, JSON.stringify(body).slice(0, 220));
+  const sanitized = sanitizeGapFixture(name, body);
+  writeFileSync(join(OUT, name), `${JSON.stringify(sanitized, null, 2)}\n`);
+  console.log(`[capture] ${name}:`, JSON.stringify(sanitized).slice(0, 220));
 }
 
 /** Edit or create a wiki page; the content travels as a docker env var so
@@ -625,8 +674,8 @@ if (want("exif-gps")) {
       `-DateTimeOriginal="2024:01:15 12:00:00" -CreateDate="2024:01:15 12:00:00" ` +
       `-ExposureTime="1/250" -FNumber=2.8 -ISO=200 -FocalLength=24 -FocalLengthIn35mmFormat=36 ` +
       `-LensInfo="24-70mm f/2.8" -LensMake=FixtureCam -LensModel="Fixture 24-70mm f/2.8" ` +
-      `-GPSLatitude=48.8566 -GPSLatitudeRef=N -GPSLongitude=2.3522 -GPSLongitudeRef=E ` +
-      `-GPSAltitude=35 -GPSAltitudeRef="Above Sea Level" -GPSImgDirection=180 -GPSImgDirectionRef=M ` +
+      `-GPSLatitude=0 -GPSLatitudeRef=N -GPSLongitude=0 -GPSLongitudeRef=E ` +
+      `-GPSAltitude=0 -GPSAltitudeRef="Above Sea Level" -GPSImgDirection=180 -GPSImgDirectionRef=M ` +
       `-Artist="Fixture Author" -Copyright="Fixture Copyright" -ImageDescription="Fixture GPS sample" ` +
       `/tmp/gap-exif-gps.jpg`,
   );

@@ -146,11 +146,11 @@ sh(`cp /tmp/LocalSettings.bak /var/www/html/LocalSettings.php`);
 // --- action=block / unblock (target an IP via `user`) ---
 cap(
   "core/block/block.json",
-  `-d "action=block" --data-urlencode "user=10.0.0.99" -d "expiry=1 week" -d "nocreate=1" --data-urlencode "reason=fixture block"`,
+  `-d "action=block" --data-urlencode "user=192.0.2.99" -d "expiry=1 week" -d "nocreate=1" --data-urlencode "reason=fixture block"`,
 );
 cap(
   "core/unblock/unblock.json",
-  `-d "action=unblock" --data-urlencode "user=10.0.0.99" --data-urlencode "reason=fixture unblock"`,
+  `-d "action=unblock" --data-urlencode "user=192.0.2.99" --data-urlencode "reason=fixture unblock"`,
 );
 
 // --- action=watch / unwatch (uses the dedicated watch token; `titles` plural) ---

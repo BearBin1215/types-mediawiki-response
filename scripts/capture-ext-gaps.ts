@@ -27,8 +27,21 @@ const want = (group: string): boolean => GROUPS.length === 0 || GROUPS.includes(
 const CAP: Creds = { jar: "/tmp/mwcap", user: "capx", pass: "CapXPass2026" };
 const ED: Creds = { jar: "/tmp/mwed", user: "peerx", pass: "PeerXPass2026" };
 
+function sanitizeCheckUser(name: string, body: unknown): unknown {
+  if (!name.startsWith("checkuser")) return body;
+  // The local probe necessarily records loopback traffic and curl's version.
+  // Keep the response shape while replacing those environment details before
+  // the scratch response can be promoted to a committed fixture.
+  return JSON.parse(
+    JSON.stringify(body)
+      .replaceAll("127.0.0.1", "192.0.2.1")
+      .replace(/curl\/\d+(?:\.\d+)+/g, "fixture-user-agent"),
+  );
+}
+
 function dump(name: string, body: unknown): void {
-  writeFileSync(join(OUT, `${name}.json`), `${JSON.stringify(body, null, 2)}\n`, "utf8");
+  const sanitized = sanitizeCheckUser(name, body);
+  writeFileSync(join(OUT, `${name}.json`), `${JSON.stringify(sanitized, null, 2)}\n`, "utf8");
   console.log(`[ext] ${name}`);
 }
 

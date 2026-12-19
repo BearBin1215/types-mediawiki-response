@@ -9,7 +9,7 @@ import blockFixture from "../../fixtures/core/block/block.json";
 
 export const blockSample = {
   block: {
-    user: "10.0.0.99",
+    user: "192.0.2.99",
     userID: 0,
     id: 1,
     expiry: "2026-10-02T19:13:49Z",

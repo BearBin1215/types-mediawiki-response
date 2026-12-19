@@ -7,13 +7,13 @@
         "size": 70,
         "width": 1,
         "height": 1,
-        "canonicaltitle": "File:20261001051432!phppVSWA5.png",
-        "thumburl": "http://localhost:8080/index.php/Special:UploadStash/file/1czbonaaf5uo.r5eqv4.3.png",
+        "canonicaltitle": "File:Fixture stash.png",
+        "thumburl": "http://localhost:8080/index.php/Special:UploadStash/file/fixture-stash.png",
         "thumbwidth": 1,
         "thumbheight": 1,
         "thumbmime": "image/png",
-        "url": "http://localhost:8080/index.php/Special:UploadStash/file/1czbonaaf5uo.r5eqv4.3.png",
-        "descriptionurl": "http://localhost:8080/index.php/Special:UploadStash/file/1czbonaaf5uo.r5eqv4.3.png",
+        "url": "http://localhost:8080/index.php/Special:UploadStash/file/fixture-stash.png",
+        "descriptionurl": "http://localhost:8080/index.php/Special:UploadStash/file/fixture-stash.png",
         "sha1": "b2bbe763c7e1828c750d53f78550709a6fea19be",
         "metadata": [
           {
@@ -54,7 +54,7 @@
             "hidden": ""
           },
           "ObjectName": {
-            "value": "20261001051432!phppVSWA5",
+            "value": "Fixture stash",
             "source": "mediawiki-metadata"
           }
         },

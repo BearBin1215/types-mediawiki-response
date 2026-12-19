@@ -91,15 +91,15 @@
               },
               {
                 "name": "GPSLatitude",
-                "value": 48.8566
+                "value": 0
               },
               {
                 "name": "GPSLongitude",
-                "value": 2.3522000000000003
+                "value": 0
               },
               {
                 "name": "GPSAltitude",
-                "value": 35
+                "value": 0
               },
               {
                 "name": "GPSImgDirectionRef",
@@ -210,15 +210,15 @@
               },
               {
                 "name": "GPSLatitude",
-                "value": 48.8566
+                "value": 0
               },
               {
                 "name": "GPSLongitude",
-                "value": 2.3522000000000003
+                "value": 0
               },
               {
                 "name": "GPSAltitude",
-                "value": 35
+                "value": 0
               },
               {
                 "name": "GPSImgDirectionRef",

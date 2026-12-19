@@ -8,7 +8,7 @@ import type { ExtraKeys } from "../../typeutil";
 import unblockFixture from "../../fixtures/core/unblock/unblock.json";
 
 export const unblockSample = {
-  unblock: { id: 1, user: "10.0.0.99", userid: 0, reason: "fixture unblock", watchuser: false },
+  unblock: { id: 1, user: "192.0.2.99", userid: 0, reason: "fixture unblock", watchuser: false },
 } satisfies ApiUnblockResponse;
 
 // fv2 asymmetry: unblock reports `userid` (lowercase).
