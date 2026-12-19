@@ -1,0 +1,22 @@
+{
+    "discussiontoolscompare": {
+        "fromrevid": 5,
+        "fromtitle": "Talk:Types MediaWiki Response Fixture",
+        "torevid": 6,
+        "totitle": "Talk:Types MediaWiki Response Fixture",
+        "removedcomments": [],
+        "addedcomments": [
+            {
+                "timestamp": "20261219113500",
+                "author": "Admin",
+                "type": "comment",
+                "level": 1,
+                "id": "c-Admin-20261219113500-Fixture_topic",
+                "replies": [],
+                "displayName": "Alias",
+                "headingId": "h-Fixture_topic-20261219113500",
+                "subscribableHeadingId": "h-Fixture_topic-20261219113500"
+            }
+        ]
+    }
+}

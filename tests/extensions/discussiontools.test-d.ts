@@ -5,18 +5,23 @@
 import { expectTypeOf } from "expect-type";
 import type {
   ApiDiscussionToolsComment,
+  ApiDiscussionToolsActivityReply,
+  ApiDiscussionToolsCommentForDiff,
   ApiDiscussionToolsCompareResponse,
   ApiDiscussionToolsFindCommentResponse,
   ApiDiscussionToolsFoundComment,
   ApiDiscussionToolsGetSubscriptionsResponse,
   ApiDiscussionToolsPageInfoResponse,
+  ApiDiscussionToolsPreviewResponse,
   ApiDiscussionToolsSubscribeResponse,
   ApiDiscussionToolsThankResponse,
 } from "../../src/extensions/discussiontools";
 import type { ExtraKeys } from "../typeutil";
 import type { Timestamp } from "../../src";
 import activityFixture from "../fixtures/extensions/discussiontoolspageinfo-activity.json";
+import compareDisplayNameFixture from "../fixtures/extensions/discussiontoolscompare-displayname.json";
 import pageInfoFixture from "../fixtures/extensions/discussiontoolspageinfo.json";
+import previewFixture from "../fixtures/extensions/discussiontoolspreview.json";
 import findCommentEmptyFixture from "../fixtures/empty.json";
 
 // `discussiontoolspageinfo`: a reply tree with nested `replies`, plus the
@@ -75,6 +80,28 @@ export const findCommentSample = {
 // No candidate matched: the module never writes the key, leaving an empty
 // object (1.43.11 local capture).
 export const findCommentEmptySample = {} satisfies ApiDiscussionToolsFindCommentResponse;
+
+// `discussiontoolspreview` delegates to `action=parse` with a fixed
+// `text|modules|jsconfigvars` prop set; parse-only fields such as `categories`
+// and `parsetree` are not part of this response.
+export const previewSample = {
+  discussiontoolspreview: {
+    parse: {
+      title: "Talk:Main Page",
+      pageid: 1424,
+      text: '<div class="mw-parser-output">Hello</div>',
+      modules: [],
+      modulescripts: [],
+      modulestyles: ["ext.discussionTools.init.styles"],
+      jsconfigvars: { wgDiscussionToolsPageThreads: [] },
+    },
+  },
+} satisfies ApiDiscussionToolsPreviewResponse;
+expectTypeOf<
+  "categories" extends keyof ApiDiscussionToolsPreviewResponse["discussiontoolspreview"]["parse"]
+    ? true
+    : false
+>().toEqualTypeOf<false>();
 
 export const subscriptionsSample = {
   subscriptions: {
@@ -162,6 +189,29 @@ expectTypeOf<
     keyof ApiDiscussionToolsComment
   >
 >().toEqualTypeOf<never>();
+
+// Real fixtures for the corrected response shapes.
+expectTypeOf<
+  ExtraKeys<typeof previewFixture, keyof ApiDiscussionToolsPreviewResponse>
+>().toEqualTypeOf<never>();
+expectTypeOf<
+  ExtraKeys<
+    typeof previewFixture.discussiontoolspreview.parse,
+    keyof ApiDiscussionToolsPreviewResponse["discussiontoolspreview"]["parse"]
+  >
+>().toEqualTypeOf<never>();
+expectTypeOf<
+  ExtraKeys<typeof compareDisplayNameFixture, keyof ApiDiscussionToolsCompareResponse>
+>().toEqualTypeOf<never>();
+expectTypeOf<
+  ExtraKeys<
+    NonNullable<(typeof compareDisplayNameFixture.discussiontoolscompare.addedcomments)[number]>,
+    keyof ApiDiscussionToolsCommentForDiff
+  >
+>().toEqualTypeOf<never>();
+expectTypeOf<
+  (typeof compareDisplayNameFixture.discussiontoolscompare.addedcomments)[number]["displayName"]
+>().toEqualTypeOf<string>();
 expectTypeOf<
   ExtraKeys<
     NonNullable<
@@ -193,7 +243,10 @@ expectTypeOf<ApiDiscussionToolsComment>()
   .toEqualTypeOf<Timestamp | null | undefined>();
 expectTypeOf<ApiDiscussionToolsComment>()
   .toHaveProperty("latestReply")
-  .toEqualTypeOf<ApiDiscussionToolsComment | null | undefined>();
+  .toEqualTypeOf<ApiDiscussionToolsActivityReply | null | undefined>();
+expectTypeOf<
+  "replies" extends keyof ApiDiscussionToolsActivityReply ? true : false
+>().toEqualTypeOf<false>();
 expectTypeOf<
   ExtraKeys<typeof activityFixture, keyof ApiDiscussionToolsPageInfoResponse>
 >().toEqualTypeOf<never>();

@@ -1,0 +1,15 @@
+{
+    "visualeditoredit": {
+        "result": "success",
+        "content": "<div class=\"mw-content-ltr mw-parser-output\" lang=\"en\" dir=\"ltr\"><p>Plain local fixture page.\n</p>\n<!-- \nNewPP limit report\nCached time: 20261219113256\nCache expiry: 86400\nReduced expiry: false\nComplications: []\nCPU time usage: 0.000 seconds\nReal time usage: 0.000 seconds\nPreprocessor visited node count: 1/1000000\nPost‐expand include size: 0/2097152 bytes\nTemplate argument size: 0/2097152 bytes\nHighest expansion depth: 1/100\nExpensive parser function count: 0/100\nUnstrip recursion depth: 0/20\nUnstrip post‐expand size: 0/5000000 bytes\n-->\n<!--\nTransclusion expansion time report (%,ms,calls,template)\n100.00%    0.000      1 -total\n-->\n\n<!-- Saved in parser cache with key my_wiki:pcache:idhash:3-0!canonical and timestamp 20261219113256 and revision id 4. Rendering was triggered because: edit-page\n -->\n</div>",
+        "categorieshtml": "<div id=\"catlinks\" class=\"catlinks catlinks-allhidden\" data-mw=\"interface\"></div>",
+        "sections": [],
+        "displayTitleHtml": "<span class=\"mw-page-title-namespace\">User</span><span class=\"mw-page-title-separator\">:</span><span class=\"mw-page-title-main\">Admin/Types MediaWiki Response Fixture</span>",
+        "contentSub": "",
+        "modules": [],
+        "jsconfigvars": [],
+        "isRedirect": "",
+        "watched": true,
+        "watchlistexpiry": null
+    }
+}

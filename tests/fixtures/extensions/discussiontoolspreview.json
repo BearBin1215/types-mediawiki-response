@@ -1,0 +1,35 @@
+{
+    "discussiontoolspreview": {
+        "parse": {
+            "title": "Talk:Main Page",
+            "pageid": 0,
+            "text": "<div class=\"mw-content-ltr mw-parser-output\" lang=\"en\" dir=\"ltr\"><span data-mw-thread-id=\"h--20261219113500\"><span data-mw-comment-start=\"\" id=\"h--20261219113500\"></span><span data-mw-comment-end=\"h--20261219113500\"></span></span><dl><dd><span data-mw-comment-start=\"\" id=\"c-Admin-20261219113500\"></span>Real fixture preview <span style=\"opacity: 0.6;\"><span data-mw-comment-sig=\"c-Admin-20261219113500\"></span><a href=\"/w/index.php?title=User:Admin&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Admin (page does not exist)\">Admin</a> (<a href=\"/w/index.php?title=User_talk:Admin&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User talk:Admin (page does not exist)\">talk</a>) <a href=\"http://localhost:8082/w/index.php/Talk:Main_Page#c-Admin-20261219113500\" class=\"ext-discussiontools-init-timestamplink\">11:35, 19 December 2026 (UTC)</a><span data-mw-comment-end=\"c-Admin-20261219113500\"></span></span><span class=\"ext-discussiontools-init-replylink-buttons\" data-mw-thread-id=\"c-Admin-20261219113500\"></span></dd></dl>\n<!-- \nNewPP limit report\nCached time: 20261219113500\nCache expiry: 86400\nReduced expiry: false\nComplications: [is‐preview, user‐signature]\nDiscussionTools time usage: 0.001 seconds\nCPU time usage: 0.003 seconds\nReal time usage: 0.003 seconds\nPreprocessor visited node count: 2/1000000\nPost‐expand include size: 0/2097152 bytes\nTemplate argument size: 0/2097152 bytes\nHighest expansion depth: 1/100\nExpensive parser function count: 0/100\nUnstrip recursion depth: 0/20\nUnstrip post‐expand size: 0/5000000 bytes\n-->\n<!--\nTransclusion expansion time report (%,ms,calls,template)\n100.00%    0.000      1 -total\n-->\n</div>",
+            "modules": [],
+            "modulescripts": [],
+            "modulestyles": [
+                "ext.discussionTools.init.styles"
+            ],
+            "jsconfigvars": {
+                "wgDiscussionToolsPageThreads": [
+                    {
+                        "headingLevel": null,
+                        "name": "h-Admin-20261219113500",
+                        "type": "heading",
+                        "level": 0,
+                        "id": "h--20261219113500",
+                        "replies": [
+                            {
+                                "timestamp": "20261219113500",
+                                "author": "Admin",
+                                "type": "comment",
+                                "level": 2,
+                                "id": "c-Admin-20261219113500",
+                                "replies": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

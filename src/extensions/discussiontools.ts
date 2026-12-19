@@ -29,7 +29,6 @@
  */
 import type { Flag, Timestamp, WatchlistExpiry } from "../common";
 import type { ApiEnvelope } from "../envelope";
-import type { ApiParse } from "../core/parse";
 import type { ApiThankResult } from "./thanks";
 import type { ApiLastModified } from "./visualeditor";
 
@@ -108,7 +107,7 @@ export interface ApiDiscussionToolsComment {
    *
    * @since MediaWiki 1.46
    */
-  latestReply?: ApiDiscussionToolsComment | null;
+  latestReply?: ApiDiscussionToolsActivityReply | null;
 
   /**
    * The earliest reply, same serialization as {@link latestReply}; `null` when
@@ -117,7 +116,28 @@ export interface ApiDiscussionToolsComment {
    *
    * @since MediaWiki 1.46
    */
-  oldestReply?: ApiDiscussionToolsComment | null;
+  oldestReply?: ApiDiscussionToolsActivityReply | null;
+}
+
+/** Compact comment item used by `latestReply` and `oldestReply`. */
+export interface ApiDiscussionToolsActivityReply {
+  /** Comment id. */
+  id: string;
+
+  /** Rendering level. */
+  level: number;
+
+  /** Comment type. */
+  type: string;
+
+  /** When the comment was signed. */
+  timestamp: Timestamp;
+
+  /** Who wrote the comment. */
+  author: string;
+
+  /** Display name shown in the signature, when it differs from {@link author}. */
+  displayName?: string;
 }
 
 /**
@@ -245,6 +265,9 @@ export interface ApiDiscussionToolsCommentForDiff {
   /** Who wrote the comment. */
   author?: string;
 
+  /** Display name shown in the signature, when it differs from the author. */
+  displayName?: string;
+
   /** Id of the heading the comment sits under. */
   headingId?: string;
 
@@ -276,12 +299,36 @@ export interface ApiDiscussionToolsCompareResponse extends ApiEnvelope {
   };
 }
 
+/** The fixed `action=parse` payload delegated by `action=discussiontoolspreview`. */
+export interface ApiDiscussionToolsPreviewParse {
+  /** Page title used as the parsing context. */
+  title: string;
+
+  /** Page id of the parsing context. */
+  pageid: number;
+
+  /** Rendered preview HTML (`prop=text`). */
+  text: string;
+
+  /** ResourceLoader modules (`prop=modules`). */
+  modules: string[];
+
+  /** Deprecated script subset; always empty under the current API formatter. */
+  modulescripts: never[];
+
+  /** ResourceLoader styles (`prop=modules`). */
+  modulestyles: string[];
+
+  /** ResourceLoader configuration (`prop=jsconfigvars`). */
+  jsconfigvars: Record<string, unknown> | unknown[];
+}
+
 /** Response of `action=discussiontoolspreview`. */
 export interface ApiDiscussionToolsPreviewResponse extends ApiEnvelope {
   /** Result of `action=discussiontoolspreview`. */
   discussiontoolspreview: {
-    /** The parsed preview, same shape as an `action=parse` payload. */
-    parse?: ApiParse;
+    /** The parsed preview with the fixed props requested by the module. */
+    parse: ApiDiscussionToolsPreviewParse;
   };
 }
 
@@ -321,8 +368,8 @@ export interface ApiDiscussionToolsEditResponse extends ApiEnvelope {
     /** ResourceLoader module names to load. */
     modules?: string[];
 
-    /** ResourceLoader config variables (includes the thread model). */
-    jsconfigvars?: Record<string, unknown>;
+    /** ResourceLoader config variables (or an empty PHP array when none exist). */
+    jsconfigvars?: Record<string, unknown> | unknown[];
 
     /**
      * Empty string for a normal page. The module copies `action=parse`'s field,

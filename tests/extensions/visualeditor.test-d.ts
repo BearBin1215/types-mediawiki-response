@@ -8,6 +8,7 @@ import type { Flag } from "../../src";
 import type { ApiBlockInfo } from "../../src/core/query/users";
 import type { ExtraKeys } from "../typeutil";
 import parseFixture from "../fixtures/extensions/visualeditor.json";
+import emptyJsConfigVarsFixture from "../fixtures/extensions/visualeditoredit-empty-jsconfigvars.json";
 import type {
   ApiEditCheckReferenceUrlResponse,
   ApiVisualEditorCheckboxDef,
@@ -173,6 +174,12 @@ expectTypeOf<ApiVisualEditorResponse["visualeditor"]>()
 expectTypeOf<ApiVisualEditorResponse["visualeditor"]>()
   .toHaveProperty("starttimestamp")
   .toEqualTypeOf<string>();
+expectTypeOf<
+  "categorieshtml" extends keyof ApiVisualEditorResponse["visualeditor"] ? true : false
+>().toEqualTypeOf<false>();
+expectTypeOf<
+  "newrevid" extends keyof ApiVisualEditorResponse["visualeditor"] ? true : false
+>().toEqualTypeOf<false>();
 // `paction=parsefragment` is a separate, minimal shape.
 expectTypeOf<ApiVisualEditorParseFragmentResponse["visualeditor"]>()
   .toHaveProperty("content")
@@ -180,6 +187,9 @@ expectTypeOf<ApiVisualEditorParseFragmentResponse["visualeditor"]>()
 expectTypeOf<ApiVisualEditorEditResponse["visualeditoredit"]>()
   .toHaveProperty("isRedirect")
   .toEqualTypeOf<string | undefined>();
+expectTypeOf<ApiVisualEditorEditResponse["visualeditoredit"]>()
+  .toHaveProperty("jsconfigvars")
+  .toEqualTypeOf<Record<string, unknown> | unknown[] | undefined>();
 // Save-only extras on the page frame.
 expectTypeOf<ApiVisualEditorEditResponse["visualeditoredit"]>()
   .toHaveProperty("nocontent")
@@ -216,6 +226,18 @@ expectTypeOf(parseFixture.visualeditor.content).toExtend<string>();
 expectTypeOf<
   ExtraKeys<typeof parseFixture, keyof ApiVisualEditorResponse>
 >().toEqualTypeOf<never>();
+
+// A save can serialize an empty PHP array as jsconfigvars: [].
+expectTypeOf<
+  ExtraKeys<typeof emptyJsConfigVarsFixture, keyof ApiVisualEditorEditResponse>
+>().toEqualTypeOf<never>();
+expectTypeOf<
+  ExtraKeys<
+    typeof emptyJsConfigVarsFixture.visualeditoredit,
+    keyof ApiVisualEditorEditResponse["visualeditoredit"]
+  >
+>().toEqualTypeOf<never>();
+expectTypeOf(emptyJsConfigVarsFixture.visualeditoredit.jsconfigvars).toExtend<unknown[]>();
 expectTypeOf<
   ExtraKeys<typeof parseFixture.visualeditor, keyof ApiVisualEditorResponse["visualeditor"]>
 >().toEqualTypeOf<never>();

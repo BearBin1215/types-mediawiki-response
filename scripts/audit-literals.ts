@@ -150,6 +150,8 @@ const REGISTRY: Record<string, string> = {
   "extensions/checkuserlog.json": "ApiQueryResponse",
   "extensions/discussiontoolspageinfo.json": "ApiDiscussionToolsPageInfoResponse",
   "extensions/discussiontoolspageinfo-activity.json": "ApiDiscussionToolsPageInfoResponse",
+  "extensions/discussiontoolspreview.json": "ApiDiscussionToolsPreviewResponse",
+  "extensions/discussiontoolscompare-displayname.json": "ApiDiscussionToolsCompareResponse",
   "extensions/echocreateevent.json": "ApiEchoCreateEventResponse",
   "extensions/echomarkread.json": "ApiQueryResponse",
   "extensions/echomarkseen.json": "ApiQueryResponse",
@@ -196,6 +198,7 @@ const REGISTRY: Record<string, string> = {
   "extensions/videoinfo-145.json": "ApiQueryResponse",
   "extensions/videoinfo-146.json": "ApiQueryResponse",
   "extensions/visualeditor.json": "ApiVisualEditorResponse",
+  "extensions/visualeditoredit-empty-jsconfigvars.json": "ApiVisualEditorEditResponse",
   "extensions/wikilove.json": "ApiWikiLoveResponse",
 };
 

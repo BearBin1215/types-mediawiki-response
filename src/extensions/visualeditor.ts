@@ -127,7 +127,7 @@ export interface ApiLastModified {
   message?: string;
 }
 
-/** The page frame both `visualeditor` and `visualeditoredit` return. */
+/** The page frame returned by `action=visualeditoredit`. */
 export interface ApiVisualEditorPageFrame {
   /** Outcome of the request; `error` on the save-failure branch. */
   result?: "success" | "error";
@@ -153,8 +153,8 @@ export interface ApiVisualEditorPageFrame {
   /** ResourceLoader modules the response needs. */
   modules?: string[];
 
-  /** ResourceLoader config variables (e.g. `wgEchoSeenTime`). */
-  jsconfigvars?: Record<string, unknown>;
+  /** ResourceLoader config variables (or an empty PHP array when none exist). */
+  jsconfigvars?: Record<string, unknown> | unknown[];
 
   /**
    * Empty string for a normal page — this is the legacy empty-string flag
@@ -193,6 +193,18 @@ export interface ApiVisualEditorPageFrame {
   tempusercreatedredirect?: string;
 }
 
+/** The shared payload returned by `action=visualeditor` for its page branches. */
+export interface ApiVisualEditorResponseFrame {
+  /** Successful outcome of the request. */
+  result: "success";
+
+  /** Rendered page body (HTML for `parse`, wikitext for `wikitext`). */
+  content?: string;
+
+  /** Whether {@link content} came from a preload rather than the page. */
+  preloaded?: boolean;
+}
+
 /**
  * Response of `action=visualeditor` for `paction=parse`, `wikitext` and
  * `metadata`, which share one payload. The other `paction` values return
@@ -201,7 +213,7 @@ export interface ApiVisualEditorPageFrame {
  */
 export interface ApiVisualEditorResponse extends ApiEnvelope {
   /** Result of `action=visualeditor` for the `paction` values sharing this payload. */
-  visualeditor: ApiVisualEditorPageFrame & {
+  visualeditor: ApiVisualEditorResponseFrame & {
     /**
      * Notices the editor should show above the form, keyed by message name
      * (e.g. `newarticletext` for a page that does not exist yet). An empty PHP
