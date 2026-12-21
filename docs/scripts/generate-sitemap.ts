@@ -89,7 +89,7 @@ function writeSeoFiles(): void {
   const sitemapUrl = siteHref("/sitemap.xml");
   writeFileSync(
     path.join(buildDir, "robots.txt"),
-    `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,
+    `User-agent: ClaudeBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,
   );
   console.log(`[seo] sitemap: ${urls.length} urls; robots.txt: Sitemap ${sitemapUrl}`);
 }
