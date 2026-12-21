@@ -10,6 +10,6 @@
   "devDependencies": {
     "@types/node": "^26.6.3",
     "types-mediawiki-response": "workspace:*",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }

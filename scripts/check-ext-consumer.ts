@@ -15,7 +15,7 @@
  *    model is NOT a first-class member with no pack activated;
  *  - specificity: activating pack A never pulls pack B's fields;
  *  - reference limitation: `/// <reference types>` resolves the pack file but
- *    does NOT apply its augmentation (TS 7.0.2) — asserted so a future TS
+ *    does NOT apply its augmentation (TS 7.1.2) — asserted so a future TS
  *    change surfaces here instead of silently inverting the docs;
  *  - emit: the type-only import is erased — no runtime import lands in
  *    compiled JS, while a side-effect import would emit one (the hazard).
@@ -164,7 +164,7 @@ p.flagged;
 );
 
 // (vi) reference limitation: `/// <reference types>` resolves the pack file
-//      but does not apply its shipped augmentation (TS 7.0.2).
+//      but does not apply its shipped augmentation (TS 7.1.2).
 writeFileSync(
   join(DIR, "reference.ts"),
   `/// <reference types="types-mediawiki-response/ext/flaggedrevs" />
