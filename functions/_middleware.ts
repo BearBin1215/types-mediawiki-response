@@ -3,7 +3,8 @@ interface PagesMiddlewareContext {
   next: () => Promise<Response>;
 }
 
-const CLAUDEBOT_USER_AGENT = /\bClaudeBot(?:\/|$)/i;
+const BLOCKED_USER_AGENT =
+  /\b(?:ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|anthropic-ai)(?:\/|[\s;)]|$)/i;
 
 export async function onRequest({ request, next }: PagesMiddlewareContext): Promise<Response> {
   const userAgent = request.headers.get("user-agent") ?? "";
@@ -11,7 +12,7 @@ export async function onRequest({ request, next }: PagesMiddlewareContext): Prom
     return next();
   }
 
-  if (CLAUDEBOT_USER_AGENT.test(userAgent)) {
+  if (BLOCKED_USER_AGENT.test(userAgent)) {
     return new Response("Forbidden", {
       status: 403,
       headers: {

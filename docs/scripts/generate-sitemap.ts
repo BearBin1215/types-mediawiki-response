@@ -17,6 +17,13 @@ const LOCALES: readonly { lang: string; prefix: string }[] = [
   { lang: "zh", prefix: ZH_PREFIX },
 ];
 const DEFAULT_LANG = "en";
+const BLOCKED_USER_AGENTS = [
+  "ClaudeBot",
+  "Claude-Web",
+  "Claude-User",
+  "Claude-SearchBot",
+  "anthropic-ai",
+] as const;
 
 const isLocalized = (route: string, prefix: string): boolean =>
   prefix !== "" && (route === prefix || route.startsWith(`${prefix}/`));
@@ -87,9 +94,12 @@ function writeSeoFiles(): void {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
   );
   const sitemapUrl = siteHref("/sitemap.xml");
+  const blockedUserAgentRules = BLOCKED_USER_AGENTS.map(
+    (userAgent) => `User-agent: ${userAgent}\nDisallow: /`,
+  ).join("\n\n");
   writeFileSync(
     path.join(buildDir, "robots.txt"),
-    `User-agent: ClaudeBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,
+    `${blockedUserAgentRules}\n\nUser-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,
   );
   console.log(`[seo] sitemap: ${urls.length} urls; robots.txt: Sitemap ${sitemapUrl}`);
 }
