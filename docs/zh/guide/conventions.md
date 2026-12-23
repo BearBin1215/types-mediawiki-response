@@ -1,5 +1,6 @@
 ---
-description: "字段类型如何对应线格式：Flag 出现即 true、否则整键缺省，无值可能回空串，连字符与 * 键逐字保留，query.pages 是数组，字符串联合分开放与封闭两种。"
+title: "MediaWiki formatversion=2 字段的 TypeScript 类型"
+description: "读懂 MediaWiki JSON 响应中的可选标记、空字符串、query.pages 数组和字符串联合类型，区分字段缺省与显式返回 false 的情况。"
 ---
 
 # 字段约定

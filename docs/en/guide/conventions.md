@@ -1,5 +1,6 @@
 ---
-description: "How field types map to the wire format: Flag reads as true-or-absent, some empty values come back as empty strings, hyphenated and * keys are kept verbatim, query.pages is an array, and string unions are open or closed."
+title: "MediaWiki formatversion=2 fields in TypeScript"
+description: "Read MediaWiki JSON responses with optional flags, empty strings, array-valued query.pages, and open or closed string unions."
 ---
 
 # Field conventions

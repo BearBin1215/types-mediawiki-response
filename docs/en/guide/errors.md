@@ -1,5 +1,6 @@
 ---
-description: "Wrap the success shape with ApiResponseWith and narrow the two errorformat families."
+title: "Handle MediaWiki API errors in TypeScript"
+description: "Use ApiResponseWith to check error and errors in fetch responses. Learn how mw.Api handles rejected requests and how to detect failures in the payload."
 ---
 
 # Envelope and error handling

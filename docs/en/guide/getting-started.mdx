@@ -1,5 +1,6 @@
 ---
-description: "Install the package, cast your first response, and see how failures and extension packs are handled."
+title: "Type MediaWiki API responses with TypeScript"
+description: "Install types-mediawiki-response, read page revisions from mw.Api with formatversion=2, and handle API errors and extension fields."
 ---
 
 import { PackageManagerTabs, Steps } from "@rspress/core/theme";
@@ -24,19 +25,20 @@ Type declarations for MediaWiki Action API responses, written for `formatversion
 
 ## Cast the response of an action
 
-Each `action` maps to one `ApiXxxResponse`. For example, fetching page revisions:
+Each `action` has a corresponding `ApiXxxResponse` type. This example reads page revisions in a [MediaWiki gadget](/guide/examples) where `mw.Api` is available. Use `types-mediawiki` for the `mw` global in your editor.
 
 ```ts
 import type { ApiQueryResponseWithResult } from "types-mediawiki-response";
 
+const api = new mw.Api();
 const res = (await api.get({
   action: "query",
   prop: "revisions",
-  titles,
+  titles: "MediaWiki",
   formatversion: "2",
 })) as ApiQueryResponseWithResult;
 
-console.log(res.query.pages[0]?.revisions);
+console.log(res.query.pages?.[0]?.revisions);
 ```
 
 Pass `formatversion: "2"` on the request — the library's types cover fv2 only. Every response type is listed in the [API reference](/api/).
@@ -93,6 +95,7 @@ Copy whichever link fits your use case and hand it to your agent.
 
 - [Envelope and error handling](/guide/errors)
 - [Query responses](/guide/query)
+- [Paginate category members](/guide/pagination)
 - [Field conventions](/guide/conventions)
 - [Opt-in extension packs](/guide/ext-packs)
 - [Examples](/guide/examples)

@@ -1,5 +1,6 @@
 ---
-description: "Add extension response types per wiki with opt-in packs — one type-only import activates a pack; extension actions are imported by name."
+title: "Type MediaWiki extension responses in TypeScript"
+description: "Enable MediaWiki extension fields with a type-only import. Add GlobalUsage to query results or import response types for actions such as thank."
 ---
 
 # Opt-in extension packs

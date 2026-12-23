@@ -1,5 +1,6 @@
 ---
-description: "安装本包，标注第一个响应，并了解失败与扩展包的处理方式。"
+title: "用 TypeScript 标注 MediaWiki API 响应"
+description: "安装 types-mediawiki-response，用 mw.Api 读取页面修订版本，了解 formatversion=2、错误处理和扩展字段的类型标注。"
 ---
 
 import { PackageManagerTabs, Steps } from "@rspress/core/theme";
@@ -24,19 +25,20 @@ import { PackageManagerTabs, Steps } from "@rspress/core/theme";
 
 ## 按 action 标注响应类型
 
-每个 `action` 对应一个 `ApiXxxResponse`。以获取页面修订版本为例：
+每个 `action` 都有对应的 `ApiXxxResponse` 类型。下面的示例在已加载 `mw.Api` 的 [MediaWiki 小工具](/guide/examples)中读取页面修订版本。开发时可以用 `types-mediawiki` 为全局对象 `mw` 提供类型提示。
 
 ```ts
 import type { ApiQueryResponseWithResult } from "types-mediawiki-response";
 
+const api = new mw.Api();
 const res = (await api.get({
   action: "query",
   prop: "revisions",
-  titles,
+  titles: "MediaWiki",
   formatversion: "2",
 })) as ApiQueryResponseWithResult;
 
-console.log(res.query.pages[0]?.revisions);
+console.log(res.query.pages?.[0]?.revisions);
 ```
 
 请求时请带上 `formatversion: "2"`，本库类型只覆盖 fv2。全部响应类型见 [API 参考](/api/)。
@@ -93,6 +95,7 @@ res.result?.recipient; // 被感谢的用户
 
 - [信封与错误处理](/guide/errors)
 - [query 响应](/guide/query)
+- [分页获取分类成员](/guide/pagination)
 - [字段约定](/guide/conventions)
 - [按需启用扩展包](/guide/ext-packs)
 - [示例](/guide/examples)

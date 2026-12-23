@@ -6,6 +6,7 @@
 import { readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkSeo } from "./check-seo.ts";
 import { canonicalHref, IS_MIRROR, siteHref, ZH_PREFIX } from "./site-config.ts";
 
 const docsRoot: string = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,14 +56,14 @@ function collectRoutes(dir: string): string[] {
   return routes.sort();
 }
 
-function writeSeoFiles(): void {
+function writeSeoFiles(routes: string[]): void {
   if (IS_MIRROR) {
     console.log("[seo] mirror build: no sitemap/robots (see the noindex meta)");
     return;
   }
   // 同页各语言版本归入一组：sitemap 的每条 <url> 都带上整组的 alternate，供各语言互相指向
   const groups = new Map<string, Map<string, string>>();
-  for (const route of collectRoutes(buildDir)) {
+  for (const route of routes) {
     const key = pairingKey(route);
     const group = groups.get(key) ?? new Map<string, string>();
     group.set(langOf(route), route);
@@ -104,4 +105,6 @@ function writeSeoFiles(): void {
   console.log(`[seo] sitemap: ${urls.length} urls; robots.txt: Sitemap ${sitemapUrl}`);
 }
 
-writeSeoFiles();
+const routes = collectRoutes(buildDir);
+writeSeoFiles(routes);
+checkSeo(buildDir, routes);

@@ -20,7 +20,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import type { TypeDocOptions } from "typedoc";
+import type { ProjectReflection, TypeDocOptions } from "typedoc";
 
 const docsRoot: string = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot: string = path.join(docsRoot, "..");
@@ -124,7 +124,7 @@ async function generateApi(): Promise<void> {
     throw new Error("[api-docs] typedoc convert failed");
   }
   await app.generateOutputs(project);
-  postProcessApi(apiDir);
+  postProcessApi(apiDir, project);
   writeApiMeta(apiDir);
   applyOverview(apiDir, PRIMARY_LOCALE);
   for (const locale of COPY_LOCALES) {
@@ -226,7 +226,7 @@ function renameWithRetry(from: string, to: string, attempts = 5): void {
  *    由 _meta.json 单列为 Overview 子项。链接按解析后的真实路径重写：目标目录里
  *    已改出 overview.md 的 index.md 一律改写，指向项目页的 ../index.md 不受影响
  *    （API 根没有 overview.md）。 */
-function postProcessApi(apiDir: string): void {
+function postProcessApi(apiDir: string, project: ProjectReflection): void {
   renameWithRetry(path.join(apiDir, "index"), path.join(apiDir, "core"));
   const renameLandings = (dir: string): void => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -240,6 +240,7 @@ function postProcessApi(apiDir: string): void {
   renameLandings(apiDir);
   rewriteKindLinks(apiDir);
   flattenKindDirs(apiDir);
+  const descriptions = typeDescriptions(project);
   const rewriteTarget = (fromDir: string, target: string): string => {
     // 外链/锚点原样保留；index/ 路径段只出现在指向模块目录的链接里，
     // 以 .md 结尾的页面链接交给下面的解析规则
@@ -263,15 +264,77 @@ function postProcessApi(apiDir: string): void {
       }
       if (!entry.name.endsWith(".md")) continue;
       const md = readFileSync(full, "utf8");
-      const rewritten = md.replace(
+      let rewritten = md.replace(
         /\]\(([^)\s]+)\)/g,
         (_, target: string) => `](${rewriteTarget(dir, target)})`,
       );
+      if (entry.name !== "overview.md" && entry.name !== "index.md") {
+        const key = toPosix(path.relative(apiDir, full)).slice(0, -3);
+        const description = descriptions.get(key);
+        if (!description) throw new Error(`[api-docs] missing JSDoc summary for ${key}`);
+        const guide = RELATED_GUIDES[key];
+        if (guide) {
+          const section = rewritten.indexOf("\n## ");
+          const end = section < 0 ? rewritten.length : section;
+          rewritten = `${rewritten.slice(0, end).trimEnd()}\n\n${guide}\n${rewritten.slice(end)}`;
+        }
+        rewritten = withDescription(rewritten, description);
+      }
       if (rewritten !== md) writeFileSync(full, rewritten);
     }
   };
   walk(apiDir);
   polishOverviews(apiDir);
+}
+
+// 相对路径随 API 树一起复制，链接落在当前语言的指南。
+const RELATED_GUIDES: Readonly<Record<string, string>> = {
+  "core/ApiQueryContinue": "[Paginate a category query](../../guide/pagination.md)",
+  "core/ApiCategoryMember": "[List all titles in a category](../../guide/pagination.md)",
+  "core/ApiQueryResponse": "[When can query be absent?](../../guide/query.md)",
+  "core/ApiQueryResponseWithResult": "[Choose a query response type](../../guide/query.md)",
+  "core/ApiQueryResult": "[Find prop, list and meta results](../../guide/query.md)",
+  "core/ApiPage": "[Narrow page fields with QueryPage](../../guide/query.md)",
+  "core/QueryPage": "[Select the fields requested by prop](../../guide/query.md)",
+  "core/ApiResponseWith": "[Handle API errors in TypeScript](../../guide/errors.md)",
+  "core/ApiErrorResponse": "[Handle both error formats](../../guide/errors.md)",
+  "core/Flag": "[Read optional flags and empty values](../../guide/conventions.md)",
+  "core/ApiParseResponse": "[Read wikitext with mw.Api](../../guide/examples.md)",
+};
+
+function withDescription(md: string, description: string): string {
+  const text = description
+    .replace(/`|\*\*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return `---\ndescription: ${JSON.stringify(text)}\n---\n\n${md}`;
+}
+
+/** 直接取 TypeDoc 的首段，避免正文摘录混入类型签名、源码路径和行号。 */
+function typeDescriptions(project: ProjectReflection): Map<string, string> {
+  const descriptions = new Map<string, string>();
+  for (const mod of project.children ?? []) {
+    const dir = mod.name === "index" ? "core" : mod.name;
+    for (const type of mod.children ?? []) {
+      const summary = type.comment?.summary
+        .map((part) => part.text)
+        .join("")
+        .split(/\n\s*\n/)[0]
+        .trim();
+      if (!summary) continue;
+      const action = summary.match(/^Response of `(action=\w+)`\.$/);
+      const lead = summary.length > 150 ? firstSentence(summary) : summary;
+      const description = action
+        ? `${type.name} is the TypeScript response type for MediaWiki ${action[1]} with formatversion=2.`
+        : `${type.name} (TypeScript) — ${lead}`;
+      descriptions.set(`${dir}/${type.name}`, description);
+    }
+  }
+  descriptions.set(
+    "core/ApiQueryResponse",
+    "ApiQueryResponse is the TypeScript type for MediaWiki action=query. Its query field can be absent when a generator finds no pages.",
+  );
+  return descriptions;
 }
 
 /** Core 落地页描述：核心没有单一入口文件可提取，这里单独给一句
@@ -288,7 +351,7 @@ function polishOverviews(apiDir: string): void {
   const apply = (file: string, display: string, description: string): void => {
     const md = readFileSync(file, "utf8");
     const rewritten = md.replace(/^# .*$/m, `# ${display}`);
-    writeFileSync(file, `---\ndescription: ${JSON.stringify(description)}\n---\n\n${rewritten}`);
+    writeFileSync(file, withDescription(rewritten, description));
   };
   const coreLanding = path.join(apiDir, "core", "overview.md");
   if (existsSync(coreLanding)) apply(coreLanding, "Core", CORE_OVERVIEW_DESCRIPTION);
@@ -303,7 +366,12 @@ function polishOverviews(apiDir: string): void {
         `[api-docs] extensions/${entry.name}.ts: module doc lacks a bold display name or a first sentence`,
       );
     }
-    apply(landing, display, description);
+    // CentralAuth 拆成两个入口，单列的 meta 模块用参数名区分。
+    apply(
+      landing,
+      entry.name === "globaluserinfo" ? `${display} (meta=globaluserinfo)` : display,
+      description,
+    );
   }
 }
 
@@ -321,12 +389,16 @@ function packDoc(file: string): { display: string; description: string } {
     lines.push(line);
   }
   const text = lines.join(" ");
-  const masked = text.replace(/`[^`]*`/g, (m) => " ".repeat(m.length));
-  const end = masked.search(/[.!?](\s|$)/);
   return {
     display: text.match(/\*\*([^*]+)\*\*/)?.[1] ?? "",
-    description: end === -1 ? text : text.slice(0, end + 1),
+    description: firstSentence(text),
   };
+}
+
+function firstSentence(text: string): string {
+  const masked = text.replace(/`[^`]*`|\b(?:e\.g|i\.e)\./g, (m) => " ".repeat(m.length));
+  const end = masked.search(/[.!?](\s|$)/);
+  return end === -1 ? text : text.slice(0, end + 1);
 }
 
 /** rspress 侧边栏按 _meta.json 生成：逐目录补一份，只收含 .md 的子目录。

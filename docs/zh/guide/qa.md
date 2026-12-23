@@ -1,5 +1,6 @@
 ---
-description: "只有把类型接进真实的请求代码时才会冒出来的毛刺。"
+title: "MediaWiki 分页查询报错 TS7022 的三种解决方法"
+description: "分析泛型请求中 cmcontinue 引发的 TypeScript 循环推断，解决 TS7022 和后续的 TS7006 报错。"
 ---
 
 # 常见问题
@@ -73,3 +74,5 @@ TypeScript 解不开这个环，在 `noImplicitAny` 下只好放弃，把 `res` 
    ```ts
    const res = (await api.get({ /* … */ cmcontinue })) as ApiQueryResponseWithResult;
    ```
+
+用 `mw.Api` 获取完整分类列表时，参见[分页获取分类成员](/guide/pagination)。

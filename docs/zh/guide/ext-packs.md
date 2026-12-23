@@ -1,5 +1,6 @@
 ---
-description: "按站点实际安装的扩展，用按需启用的包加一条 type-only import 激活扩展响应字段；扩展 action 则按名导入响应类型。"
+title: "为 MediaWiki 扩展启用 TypeScript 响应类型"
+description: "用纯类型导入启用 MediaWiki 扩展字段，为查询结果添加 GlobalUsage 类型，或按名称导入 action=thank 等扩展操作的响应类型。"
 ---
 
 # 按需启用扩展包

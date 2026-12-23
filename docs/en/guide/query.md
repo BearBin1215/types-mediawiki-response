@@ -1,5 +1,6 @@
 ---
-description: "How an action=query response is typed: prop= modules merge into ApiPage, list= and meta= results hang off the query root, continue tokens page through results, log event details share one per-action shape, and QueryPage projects the props you actually requested."
+title: "MediaWiki action=query and QueryPage in TypeScript"
+description: "Find prop, list and meta results in a MediaWiki query response. Use QueryPage to select page fields and learn when the query object can be absent."
 ---
 
 # Query responses
@@ -21,30 +22,9 @@ description: "How an action=query response is typed: prop= modules merge into Ap
 
 ## Continuation
 
-Modules that can return more results than one request carries add their tokens to a top-level `continue` object, typed as [`ApiQueryContinue`](/api/core/ApiQueryContinue) — another declaration-merged interface, where each module contributes a key named after its parameter prefix (e.g. `cmcontinue` for `list=categorymembers`), next to the generic opaque `continue` token. While the object is present, pass its keys back on the next request; spreading the whole object into the request is the usual way. Once it is absent, you have everything:
+The top-level [`continue` object](/api/core/ApiQueryContinue) contains a general token and module-specific cursors. Send the whole object back on each request until the response omits it.
 
-```ts
-import type { ApiQueryResponse, ApiQueryResponseWithResult } from "types-mediawiki-response";
-
-const titles: string[] = [];
-let cont: ApiQueryResponse["continue"];
-
-do {
-  const res = (await api.get({
-    action: "query",
-    list: "categorymembers",
-    cmtitle: "Category:Contents",
-    cmlimit: "max",
-    ...cont,
-    formatversion: "2",
-  })) as ApiQueryResponseWithResult;
-
-  titles.push(...(res.query.categorymembers ?? []).map(({ title }) => title));
-  cont = res.continue;
-} while (cont);
-```
-
-Both landing spots take part in continuation: list results and generator-driven page queries each contribute their own keys.
+[Paginating category members](/guide/pagination) shows how to pass `cmcontinue` back with `mw.Api` and why a response with `batchcomplete` can still have more results.
 
 ## Log event details
 

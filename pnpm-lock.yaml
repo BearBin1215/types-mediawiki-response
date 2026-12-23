@@ -47,6 +47,9 @@ importers:
       hast-util-to-html:
         specifier: ^9.0.5
         version: 9.0.7
+      parse5:
+        specifier: 8.1.1
+        version: 8.1.1
       shiki:
         specifier: ^4.4.3
         version: 4.6.1

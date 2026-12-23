@@ -1,5 +1,6 @@
 ---
-description: "action=query 响应的类型组织：prop= 模块并入 ApiPage，list= 与 meta= 的结果挂在 query 根下，continue 令牌负责翻页，日志明细共用一个按 action 变化的形状，QueryPage 把页面投影回本次实际请求的 prop。"
+title: "MediaWiki action=query 响应与 QueryPage 类型"
+description: "查找 prop、list 和 meta 的返回字段，判断 query 对象何时可能缺省，用 QueryPage 将页面类型限定到实际请求的字段。"
 ---
 
 # query 响应
@@ -21,30 +22,9 @@ description: "action=query 响应的类型组织：prop= 模块并入 ApiPage，
 
 ## 翻页与续传
 
-单个请求拿不完结果的模块，会把续传令牌放进响应顶层的 `continue` 对象（类型 [`ApiQueryContinue`](/api/core/ApiQueryContinue)），同样是声明合并：每个模块按自己的参数前缀贡献一个键，如 `list=categorymembers` 的 `cmcontinue`，另有通用的不透明 `continue` 令牌。对象还在，就把它的键原样带回下一次请求，最省事的做法是把整个对象展开进请求参数。直到它整键缺省，就说明全部获取完毕：
+响应顶层的 [`continue`](/api/core/ApiQueryContinue) 对象包含通用令牌和各模块的游标。下一次请求要带回整个对象，直到响应里不再出现它。
 
-```ts
-import type { ApiQueryResponse, ApiQueryResponseWithResult } from "types-mediawiki-response";
-
-const titles: string[] = [];
-let cont: ApiQueryResponse["continue"];
-
-do {
-  const res = (await api.get({
-    action: "query",
-    list: "categorymembers",
-    cmtitle: "Category:任务",
-    cmlimit: "max",
-    ...cont,
-    formatversion: "2",
-  })) as ApiQueryResponseWithResult;
-
-  titles.push(...(res.query.categorymembers ?? []).map(({ title }) => title));
-  cont = res.continue;
-} while (cont);
-```
-
-两个落点都参与续传：list 结果与 generator 驱动的页面查询各有各的键。
+[分页获取分类成员](/guide/pagination) 演示了如何用 `mw.Api` 传回 `cmcontinue`，以及为什么看到 `batchcomplete` 时可能还要继续请求。
 
 ## 日志明细
 

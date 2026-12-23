@@ -1,8 +1,9 @@
 ---
-description: "三个最小、随 CI 类型检查的示例工程覆盖常见消费场景：TS 小工具、靠 JSDoc 获得悬浮类型的纯 JS 小工具、跑在 Node 上的机器人客户端。"
+title: "mw.Api 示例教程 · TypeScript 与 JSDoc"
+description: "在 TypeScript 小工具中获取 wikitext，用 JSDoc 为 JavaScript 反向链接查询添加类型提示，了解 Node.js 机器人如何调用 MediaWiki Action API。"
 ---
 
-# 示例
+# MediaWiki 小工具与机器人示例
 
 仓库在 [`examples/`](https://github.com/BearBin1215/types-mediawiki-response/tree/main/examples) 下附带了三个最小的消费方工程，对应三种常见消费场景：
 
@@ -14,22 +15,49 @@ description: "三个最小、随 CI 类型检查的示例工程覆盖常见消�
 
 ## web-ts：TypeScript 小工具
 
-小工具工作流：`mw` 全局来自 `types-mediawiki`，用本包声明响应类型，构建后部署。`src/index.ts` 演示三种形状：
+在已加载 `mw.Api` 的页面中，用 `action=parse` 读取页面的 wikitext。开发时，`types-mediawiki` 提供全局对象 `mw` 的类型，`types-mediawiki-response` 提供 [`ApiParseResponse`](/api/core/ApiParseResponse)。
 
-- wikitext 解析结果（`action=parse`）。
-- 文件全域使用查询（`prop=globalusage`，由 GlobalUsage 包的 type-only 导入激活，见[按需启用扩展包](/guide/ext-packs)）。
-- 带 token 编辑（`postWithToken`）。
+```ts
+import type { ApiParseResponse } from "types-mediawiki-response";
 
-每个结果都用 `as` 断言标注，导入全是 type-only，打包时被擦除。
+async function getWikitext(title: string): Promise<string | undefined> {
+  const api = new mw.Api();
+  const res = (await api.get({
+    action: "parse",
+    page: title,
+    prop: "wikitext",
+    formatversion: "2",
+  })) as ApiParseResponse;
+  return res.parse.wikitext;
+}
+```
+
+将鼠标悬停在 `res.parse.wikitext` 上可以看到 `string | undefined`。`import type` 会在构建时擦除。完整示例还演示了[激活 GlobalUsage 扩展](/guide/ext-packs)和用 `postWithToken` 提交编辑。
 
 ## web-js：纯 JavaScript 小工具
 
-同样的运行环境，但没有构建步骤：类型由 JSDoc 提供，IDE 直接悬浮展示。示例演示两个 JSDoc 惯用法：
+纯 JavaScript 小工具可以用 JSDoc 为 `mw.Api` 的返回值添加类型。下面的函数获取第一批链接到指定页面的标题。
 
-- `@typedef` 别名。
-- 用 `/** @type {X} */` 断言收窄 `mw.Api` 返回的宽松对象。
+```js
+// @ts-check
+/** @typedef {import("types-mediawiki-response").ApiQueryResponseWithResult} ApiQueryResponseWithResult */
 
-tsconfig 开启了 `checkJs`，CI 同样校验 JSDoc。
+/** @param {string} from */
+async function whatLinksHere(from) {
+  const api = new mw.Api();
+  const res = /** @type {ApiQueryResponseWithResult} */ (
+    await api.get({
+      action: "query",
+      list: "backlinks",
+      bltitle: from,
+      formatversion: "2",
+    })
+  );
+  return (res.query.backlinks ?? []).map((backlink) => backlink.title);
+}
+```
+
+把 `@type` 放在带括号的表达式前，编辑器就能推断出 `backlink` 的字段。`@typedef` 中的 `import` 只用于类型检查。获取后续批次时，按[分页查询教程](/guide/pagination)传回完整的 `continue` 对象。
 
 ## node-bot：Node 上的机器人客户端
 

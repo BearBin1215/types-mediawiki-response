@@ -1,30 +1,42 @@
 [
   {
     "type": "file",
-    "name": "getting-started"
+    "name": "getting-started",
+    "label": "Getting started"
   },
   {
     "type": "file",
-    "name": "errors"
+    "name": "errors",
+    "label": "Envelope and error handling"
   },
   {
     "type": "file",
-    "name": "query"
+    "name": "query",
+    "label": "Query responses"
   },
   {
     "type": "file",
-    "name": "conventions"
+    "name": "pagination",
+    "label": "Pagination"
   },
   {
     "type": "file",
-    "name": "ext-packs"
+    "name": "conventions",
+    "label": "Field conventions"
   },
   {
     "type": "file",
-    "name": "examples"
+    "name": "ext-packs",
+    "label": "Opt-in extension packs"
   },
   {
     "type": "file",
-    "name": "qa"
+    "name": "examples",
+    "label": "Examples"
+  },
+  {
+    "type": "file",
+    "name": "qa",
+    "label": "FAQ"
   }
 ]

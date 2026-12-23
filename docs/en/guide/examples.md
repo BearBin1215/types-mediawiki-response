@@ -1,8 +1,9 @@
 ---
-description: "Three minimal, CI-typechecked example projects cover the common consumption scenarios: TS gadgets, plain-JS gadgets with JSDoc hover types, and Node bot clients."
+title: "mw.Api examples with TypeScript and JSDoc"
+description: "Read wikitext in a TypeScript gadget, query backlinks in plain JavaScript using JSDoc, and type a Node.js bot that calls the MediaWiki Action API."
 ---
 
-# Examples
+# MediaWiki gadget and bot examples
 
 The repository ships three minimal consumer projects under [`examples/`](https://github.com/BearBin1215/types-mediawiki-response/tree/main/examples), covering three common consumption scenarios:
 
@@ -14,22 +15,49 @@ The repository ships three minimal consumer projects under [`examples/`](https:/
 
 ## web-ts: gadget in TypeScript
 
-The gadget workflow: `mw` globals from `types-mediawiki`, response types declared with this package, bundled before deployment. `src/index.ts` demonstrates three shapes:
+On a page with `mw.Api` loaded, use `action=parse` to read the wikitext of a page. During development, `types-mediawiki` types the global `mw` object and `types-mediawiki-response` provides [`ApiParseResponse`](/api/core/ApiParseResponse).
 
-- Parsed wikitext (`action=parse`).
-- Global usages of a file (`prop=globalusage`, activated by a type-only import of the GlobalUsage pack, see [Opt-in extension packs](/guide/ext-packs)).
-- A token-guarded edit (`postWithToken`).
+```ts
+import type { ApiParseResponse } from "types-mediawiki-response";
 
-Every result is typed with an `as` assertion; the imports are type-only and get erased by the bundler.
+async function getWikitext(title: string): Promise<string | undefined> {
+  const api = new mw.Api();
+  const res = (await api.get({
+    action: "parse",
+    page: title,
+    prop: "wikitext",
+    formatversion: "2",
+  })) as ApiParseResponse;
+  return res.parse.wikitext;
+}
+```
+
+Hover over `res.parse.wikitext` to see `string | undefined`. The bundler erases the type import. The full example also shows how to [enable GlobalUsage](/guide/ext-packs) and submit an edit with `postWithToken`.
 
 ## web-js: gadget in plain JavaScript
 
-Same runtime environment, no build step: JSDoc provides the types and the IDE renders them on hover. The example shows two JSDoc idioms:
+Use JSDoc to type an `mw.Api` result in plain JavaScript. This function returns the first batch of titles linking to the given page.
 
-- `@typedef` aliases.
-- The `/** @type {X} */` cast that narrows the loose value `mw.Api` resolves to.
+```js
+// @ts-check
+/** @typedef {import("types-mediawiki-response").ApiQueryResponseWithResult} ApiQueryResponseWithResult */
 
-The tsconfig enables `checkJs`, so CI validates the JSDoc too.
+/** @param {string} from */
+async function whatLinksHere(from) {
+  const api = new mw.Api();
+  const res = /** @type {ApiQueryResponseWithResult} */ (
+    await api.get({
+      action: "query",
+      list: "backlinks",
+      bltitle: from,
+      formatversion: "2",
+    })
+  );
+  return (res.query.backlinks ?? []).map((backlink) => backlink.title);
+}
+```
+
+Place `@type` immediately before the parenthesized expression so the editor can infer the fields of `backlink`. The `@typedef` import is only used for type checking. For subsequent batches, pass back the entire `continue` object as in the [pagination guide](/guide/pagination).
 
 ## node-bot: bot client on Node
 

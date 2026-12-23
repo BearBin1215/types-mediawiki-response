@@ -3,6 +3,7 @@ import { defineConfig } from "@rspress/core";
 import {
   BASE,
   canonicalHref,
+  CANONICAL_ORIGIN,
   CLEAN_URLS,
   defaultLocaleHref,
   IS_MIRROR,
@@ -22,6 +23,9 @@ export default defineConfig({
   outDir: path.join(root, "build"),
   base: BASE,
   siteOrigin: SITE_ORIGIN,
+  // 镜像连 Rspress 默认的 sitemap 文件和发现链接也要关闭。
+  sitemap: !IS_MIRROR,
+  icon: "/favicon.ico",
   title: "types-mediawiki-response",
   description: "TypeScript types for MediaWiki Action API responses",
   locales: [
@@ -44,6 +48,15 @@ export default defineConfig({
   // x-default 指向默认语言树上同一页。默认语言的 hreflang 由 rspress 的 alternate 链接给出。
   head: [
     (route) => ["link", { rel: "canonical", href: canonicalHref(route.routePath) }],
+    (route) => ["meta", { property: "og:url", content: canonicalHref(route.routePath) }],
+    ["meta", { property: "og:image", content: `${CANONICAL_ORIGIN}/og.png` }],
+    ["meta", { property: "og:image:width", content: "1200" }],
+    ["meta", { property: "og:image:height", content: "630" }],
+    [
+      "meta",
+      { property: "og:image:alt", content: "TypeScript types for MediaWiki Action API responses" },
+    ],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
     (route) => [
       "link",
       { rel: "alternate", hreflang: "x-default", href: defaultLocaleHref(route.routePath) },

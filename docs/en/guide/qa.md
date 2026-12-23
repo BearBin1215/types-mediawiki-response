@@ -1,5 +1,6 @@
 ---
-description: "Sharp edges that only surface once the types meet a real request client."
+title: "Fix TS7022 in MediaWiki pagination loops"
+description: "See how cmcontinue can trigger TypeScript errors TS7022 and TS7006 in a generic API client and compare three ways to break the inference cycle."
 ---
 
 # FAQ
@@ -73,3 +74,5 @@ TypeScript cannot resolve the cycle, so under `noImplicitAny` it gives up and ty
    ```ts
    const res = (await api.get({ /* … */ cmcontinue })) as ApiQueryResponseWithResult;
    ```
+
+For a complete `mw.Api` loop, see [Paginating category members](/guide/pagination).

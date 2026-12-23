@@ -1,5 +1,6 @@
 ---
-description: "用 ApiResponseWith 包住成功形状，并按 errorformat 收窄 bc 与 modern 两族错误。"
+title: "在 TypeScript 中处理 MediaWiki API 错误"
+description: "用 ApiResponseWith 识别 fetch 响应中的 error 和 errors，了解 mw.Api 何时会抛出异常，以及如何检查响应载荷中的操作失败。"
 ---
 
 # 信封与错误处理
