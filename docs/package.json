@@ -16,7 +16,7 @@
     "parse5": "8.1.1",
     "shiki": "^4.4.3",
     "typedoc": "0.28.20",
-    "typedoc-plugin-markdown": "4.14.1",
+    "typedoc-plugin-markdown": "4.14.2",
     "typescript": "^6.0.3"
   }
 }
